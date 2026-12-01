@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recupere Minha Conta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Guia passo a passo para recuperar contas invadidas ou perdidas de Google, Gmail, Outlook, Apple, Facebook, Instagram e WhatsApp, no computador, iPhone e Android.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: faixa de triagem no topo (3 perguntas) → roteiro marcável → referência de apoio em seções corridas */
+:root{
+  --bg:#f3f6f6; --surface:#ffffff; --sunk:#e6eceb; --ink:#13232a; --muted:#53656b; --line:#cfd9d8;
+  --accent:#0b6e5a; --accent-ink:#ffffff; --accent-soft:#d6ece6;
+  --alert:#a3410b; --alert-soft:#fbe9dc; --ok:#1f7a3a;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1719; --surface:#152226; --sunk:#1c2d31; --ink:#e4eeec; --muted:#9db0b2; --line:#2a3f43;
+  --accent:#4cc3a3; --accent-ink:#06211b; --accent-soft:#163a33;
+  --alert:#f2a774; --alert-soft:#3a2417; --ok:#6fd08b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1719; --surface:#152226; --sunk:#1c2d31; --ink:#e4eeec; --muted:#9db0b2; --line:#2a3f43;
+  --accent:#4cc3a3; --accent-ink:#06211b; --accent-soft:#163a33;
+  --alert:#f2a774; --alert-soft:#3a2417; --ok:#6fd08b; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+b{font-weight:700}
+.mono{font-family:var(--f-mono);font-size:.88em}
+
+/* topo */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:800;font-size:1.15rem}
+.brand svg{flex:none}
+nav.menu{display:flex;gap:4px 14px;flex-wrap:wrap;margin-left:auto;font-size:.95rem}
+nav.menu a{color:var(--muted);text-decoration:none}
+nav.menu a:hover{color:var(--ink);text-decoration:underline}
+
+/* triagem */
+.hero{padding-block:36px 28px}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;max-width:20ch}
+.hero .lead{color:var(--muted);max-width:62ch;margin-top:12px;font-size:1.05rem}
+.triagem{margin-top:28px;display:grid;gap:22px}
+.q{display:grid;gap:10px}
+.q-label{display:flex;align-items:baseline;gap:10px;font-weight:700}
+.q-num{font-family:var(--f-mono);font-size:.8rem;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:1px 8px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.opts.tres{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.opt{appearance:none;font:inherit;color:var(--ink);text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:56px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt .sub{display:block;font-size:.85rem;color:var(--muted);line-height:1.35}
+.opt .t{font-weight:700;line-height:1.25}
+.badge{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:800;font-size:.95rem}
+.q[data-locked="true"]{opacity:.45;pointer-events:none}
+
+/* fotos */
+.com-foto{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center}
+.com-foto.sem-foto{grid-template-columns:minmax(0,1fr)}
+.foto{margin:0;border-radius:14px;overflow:hidden;background:var(--sunk);aspect-ratio:16/10;max-width:100%;position:relative}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;font-size:.72rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+section.ref > .wrap > header.com-foto{max-width:none}
+section.ref > .wrap > header.com-foto > div{display:grid;gap:8px;max-width:62ch}
+
+/* roteiro */
+.roteiro,section.ref{scroll-margin-top:72px}
+.roteiro{margin-block:8px 40px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.roteiro-vazio{padding:28px;color:var(--muted);display:grid;gap:6px}
+.roteiro-head{padding:22px 24px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.crumbs{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);letter-spacing:.02em}
+.progress{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--muted)}
+.bar{flex:1;height:8px;background:var(--sunk);border-radius:999px;overflow:hidden;max-width:320px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.roteiro-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0}
+.passos{list-style:none;margin:0;padding:12px 24px 24px;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.passos li:last-child{border-bottom:0}
+.passos label{display:contents;cursor:pointer}
+.chk{appearance:none;width:30px;height:30px;border:2px solid var(--line);border-radius:8px;margin:0;display:grid;place-items:center;cursor:pointer;background:var(--surface);position:relative}
+.chk::before{content:counter(p);font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.chk:checked{background:var(--accent);border-color:var(--accent)}
+.chk:checked::before{content:"✓";color:var(--accent-ink);font-family:var(--f-body);font-weight:700}
+.passos li:has(.chk:checked) .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.txt b{background:var(--sunk);border-radius:4px;padding:0 4px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.extra{margin:0 24px 24px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.extra h4{margin:0 0 6px;font-size:.95rem}
+aside.lado{border-left:1px solid var(--line);padding:20px;display:grid;gap:20px;align-content:start;background:var(--bg)}
+aside.lado h4{margin:0 0 8px;font-family:var(--f-display);font-size:1rem}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.links a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.92rem;line-height:1.3}
+.links a:hover{border-color:var(--accent)}
+.links .u{display:block;font-family:var(--f-mono);font-size:.74rem;color:var(--accent);word-break:break-all;margin-top:2px}
+.atencao{background:var(--alert-soft);border-radius:8px;padding:12px 14px;display:grid;gap:8px;font-size:.92rem}
+.atencao h4{color:var(--alert)}
+.resumo{color:var(--muted);max-width:70ch}
+.acoes{display:flex;gap:10px;flex-wrap:wrap}
+.btn{appearance:none;font:inherit;font-size:.9rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+
+/* seções de referência */
+section.ref{padding-block:44px;border-top:1px solid var(--line)}
+section.ref > .wrap > header{display:grid;gap:8px;margin-bottom:24px;max-width:70ch}
+section.ref > .wrap > header p{color:var(--muted)}
+.seq{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border-top:1px solid var(--line)}
+.seq li{counter-increment:s;padding:18px 18px 18px 0;border-bottom:1px solid var(--line);display:grid;gap:6px;grid-template-columns:auto 1fr;column-gap:14px}
+.seq li::before{content:counter(s);font-family:var(--f-display);font-weight:800;font-size:1.8rem;line-height:1;color:var(--accent);grid-row:span 2}
+.seq h3{font-size:1.05rem}
+.seq p{color:var(--muted);font-size:.95rem;grid-column:2}
+.grade{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.item{padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:grid;gap:6px;align-content:start}
+.item p{color:var(--muted);font-size:.95rem}
+.golpe{border-left:4px solid var(--alert);border-radius:0 var(--r) var(--r) 0}
+.codigo{display:flex;gap:6px;margin-top:4px}
+.codigo span{font-family:var(--f-mono);font-size:1rem;width:28px;height:36px;display:grid;place-items:center;border:1.5px solid var(--alert);border-radius:6px;color:var(--alert)}
+.juri{display:grid;gap:16px;max-width:72ch}
+.juri p{line-height:1.7}
+.duas{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:28px}
+.lista{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.lista li{padding-left:4px}
+details.faq{border-bottom:1px solid var(--line);padding-block:14px}
+details.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.faq summary::after{content:"+";font-family:var(--f-mono);color:var(--accent)}
+details.faq[open] summary::after{content:"−"}
+details.faq p{margin-top:8px;color:var(--muted);max-width:72ch}
+dl.glos{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:0;margin:0}
+dl.glos dt,dl.glos dd{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+dl.glos dt{font-weight:700;padding-right:16px}
+dl.glos dd{color:var(--muted)}
+.tabela{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-weight:600;background:var(--sunk)}
+td a{font-family:var(--f-mono);font-size:.82rem;word-break:break-all}
+footer.pe{padding-block:32px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer.pe .wrap{display:grid;gap:8px}
+
+@media (max-width:820px){
+  .roteiro-body{grid-template-columns:minmax(0,1fr)}
+  aside.lado{border-left:0;border-top:1px solid var(--line)}
+  dl.glos{grid-template-columns:minmax(0,1fr)}
+  dl.glos dt{border-bottom:0;padding-bottom:0}
+  nav.menu{display:none}
+  .com-foto{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Recupere Minha Conta, início">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="13" width="20" height="14" rx="3" fill="var(--accent)"/><path d="M10 13V9a5 5 0 0 1 9.6-2" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><path d="M17 4l3 3-3.6 1.6" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="20" r="2.2" fill="var(--accent-ink)"/></svg>
+      Recupere Minha Conta
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#socorro">Primeiros passos</a>
+      <a href="#golpes">Golpes</a>
+      <a href="#direitos">Provas e direitos</a>
+      <a href="#prevencao">Prevenção</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap hero">
+    <div class="com-foto" data-foto="abertura">
+    <div>
+    <h1>Perdeu o acesso a uma conta? Vamos recuperar em etapas.</h1>
+    <p class="lead">Responda a três perguntas e receba o roteiro exato para o seu caso, com os nomes dos menus como aparecem hoje na tela. Todos os caminhos indicados são os oficiais e gratuitos. Nenhuma plataforma cobra para devolver sua conta.</p>
+    </div>
+    </div>
+
+    <div class="triagem" id="triagem">
+      <div class="q" id="q1">
+        <div class="q-label"><span class="q-num">1</span> Qual conta foi afetada?</div>
+        <div class="opts" id="opt-plataforma" role="group" aria-label="Conta afetada"></div>
+      </div>
+      <div class="q" id="q2" data-locked="true">
+        <div class="q-label"><span class="q-num">2</span> O que está acontecendo?</div>
+        <div class="opts tres" id="opt-situacao" role="group" aria-label="Situação"></div>
+      </div>
+      <div class="q" id="q3" data-locked="true">
+        <div class="q-label"><span class="q-num">3</span> Em qual aparelho você vai fazer a recuperação?</div>
+        <div class="opts tres" id="opt-dispositivo" role="group" aria-label="Aparelho"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="roteiro" id="roteiro" aria-live="polite"></div>
+  </div>
+
+  <section class="ref" id="socorro">
+    <div class="wrap">
+      <header class="com-foto" data-foto="chip">
+        <div>
+          <h2>Os primeiros passos, em qualquer caso</h2>
+          <p>A ordem importa. Quem segue esta sequência fecha a porta antes de arrumar a casa e evita perder também as outras contas.</p>
+        </div>
+      </header>
+      <ol class="seq" id="lista-socorro"></ol>
+    </div>
+  </section>
+
+  <section class="ref" id="golpes">
+    <div class="wrap">
+      <header class="com-foto" data-foto="golpe">
+        <div>
+          <h2>Golpes que aparecem depois da invasão</h2>
+          <p>Quem está aflito para recuperar uma conta vira alvo fácil de um segundo golpe. Reconheça os mais comuns.</p>
+        </div>
+      </header>
+      <div class="grade" id="lista-golpes"></div>
+      <div class="item" style="margin-top:14px">
+        <h3>O código que nunca se repassa</h3>
+        <p>Se chegou um código por SMS, e-mail ou WhatsApp e alguém pede que você o repasse, a resposta é não. Esse código é a chave da sua conta.</p>
+        <div class="codigo" aria-hidden="true"><span>4</span><span>8</span><span>2</span><span>–</span><span>9</span><span>1</span><span>7</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref" id="direitos">
+    <div class="wrap">
+      <header class="com-foto" data-foto="provas">
+        <div>
+          <h2>Provas, ocorrência e seus direitos</h2>
+          <p>Recuperar a conta resolve o problema imediato. Registrar o fato permite investigar o autor e, havendo prejuízo, buscar a reparação.</p>
+        </div>
+      </header>
+      <div class="juri" id="texto-juridico"></div>
+      <div class="duas">
+        <div>
+          <h3 style="margin-bottom:12px">Como guardar as provas</h3>
+          <ul class="lista" id="lista-provas"></ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom:12px">Onde registrar e pedir ajuda</h3>
+          <ul class="lista" id="lista-registro"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref" id="prevencao">
+    <div class="wrap">
+      <header class="com-foto" data-foto="familia">
+        <div>
+          <h2>Para não acontecer de novo</h2>
+          <p>Depois de recuperar, reserve meia hora para estas medidas. Elas tornam a próxima tentativa de invasão muito mais difícil. Ajude também quem tem menos familiaridade com tecnologia: uma conversa em família evita muitos golpes.</p>
+        </div>
+      </header>
+      <div class="grade" id="lista-prevencao"></div>
+    </div>
+  </section>
+
+  <section class="ref" id="enderecos">
+    <div class="wrap">
+      <header>
+        <h2>Endereços oficiais</h2>
+        <p>Digite o endereço no navegador em vez de clicar em links recebidos. Golpistas criam páginas quase idênticas às verdadeiras.</p>
+      </header>
+      <div class="tabela"><table id="tabela-links"><thead><tr><th>Serviço</th><th>Para quê</th><th>Endereço</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="ref" id="duvidas">
+    <div class="wrap">
+      <header><h2>Dúvidas frequentes</h2></header>
+      <div id="lista-faq"></div>
+      <h2 style="margin-top:44px;margin-bottom:16px">Glossário</h2>
+      <dl class="glos" id="lista-glossario"></dl>
+    </div>
+  </section>
+</main>
+
+<footer class="pe">
+  <div class="wrap">
+    <p><b>Recupere Minha Conta</b> (recupereminhaconta.com.br): guia de recuperação de contas. Organização: Higor Vinicius Nogueira Jorge, Delegado de Polícia.</p>
+    <p id="revisao"></p>
+    <p id="credito-fotos"></p>
+    <p>Este guia tem caráter orientativo e não substitui o atendimento da autoridade policial nem a assessoria jurídica para o caso concreto. As plataformas alteram nomes de menus com frequência: se um item não aparecer exatamente como descrito, procure a opção de nome equivalente na mesma área de segurança.</p>
+  </div>
+</footer>
+
+<script src="conteudo.js"></script>
+<script>
+(function(){
+  var C = window.CONTEUDO;
+  var $ = function(id){ return document.getElementById(id); };
+  var estado = { p:null, s:null, d:null };
+  var KEY = "recupereminhaconta:feitos";
+
+  function ler(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+  function gravar(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function semTags(s){ return s.replace(/<[^>]+>/g,""); }
+
+  function plataforma(id){ return C.plataformas.filter(function(x){return x.id===id;})[0]; }
+
+  /* Monta os botões da triagem */
+  function botao(grupo, id, html, sel){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.dataset.v = id; b.id = grupo + "-" + id;
+    b.innerHTML = html; b.setAttribute("aria-pressed", sel ? "true" : "false");
+    return b;
+  }
+  function render(){
+    var op = $("opt-plataforma"); op.innerHTML = "";
+    C.plataformas.forEach(function(p){
+      var b = botao("p", p.id, '<span class="badge" style="background:'+p.cor+'">'+esc(p.sigla)+'</span><span class="t">'+esc(p.nome)+'</span>', estado.p===p.id);
+      b.onclick = function(){ escolher("p", p.id); }; op.appendChild(b);
+    });
+    var os = $("opt-situacao"); os.innerHTML = "";
+    C.situacoes.forEach(function(s){
+      var b = botao("s", s.id, '<span><span class="t">'+esc(s.nome)+'</span><span class="sub">'+esc(s.descricao)+'</span></span>', estado.s===s.id);
+      b.onclick = function(){ escolher("s", s.id); }; os.appendChild(b);
+    });
+    var od = $("opt-dispositivo"); od.innerHTML = "";
+    C.dispositivos.forEach(function(d){
+      var b = botao("d", d.id, '<span class="t">'+esc(d.nome)+'</span>', estado.d===d.id);
+      b.onclick = function(){ escolher("d", d.id); }; od.appendChild(b);
+    });
+    $("q2").dataset.locked = estado.p ? "false" : "true";
+    $("q3").dataset.locked = (estado.p && estado.s) ? "false" : "true";
+    roteiro();
+  }
+  function escolher(k, v){
+    estado[k] = v;
+    render();
+    var completo = estado.p && estado.s && estado.d;
+    var h = completo ? [estado.p, estado.s, estado.d].join("-") : "";
+    if (completo && location.hash.slice(1) !== h) { history.replaceState(null, "", "#" + h); }
+    if (completo && k === "d") { $("roteiro").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); }
+  }
+
+  /* Monta o roteiro de passos */
+  function roteiro(){
+    var box = $("roteiro");
+    if (!(estado.p && estado.s && estado.d)) {
+      var falta = !estado.p ? "Escolha a conta afetada" : !estado.s ? "Agora diga o que está acontecendo" : "Por fim, escolha o aparelho";
+      box.innerHTML = '<div class="roteiro-vazio"><h3>'+falta+'.</h3><p>O roteiro aparece aqui, com caixas para marcar cada etapa concluída. As marcações ficam salvas neste navegador.</p></div>';
+      return;
+    }
+    var p = plataforma(estado.p), s = C.situacoes.filter(function(x){return x.id===estado.s;})[0],
+        d = C.dispositivos.filter(function(x){return x.id===estado.d;})[0];
+    var cen = p.cenarios[estado.s] || {};
+    var principais, extras = [];
+    if (cen.todos) { principais = cen.todos; extras = cen[estado.d] || []; }
+    else { principais = cen[estado.d] || []; }
+    var feitos = ler(); var chave = [p.id,s.id,d.id].join("-");
+    var marc = feitos[chave] || [];
+
+    var html = '<div class="roteiro-head"><div class="crumbs">'+esc(p.nome)+' › '+esc(s.nome)+' › '+esc(d.nome)+'</div>'
+      + '<h2>Roteiro: '+esc(p.nome)+'</h2><p class="resumo">'+esc(p.resumo)+'</p>'
+      + '<div class="progress"><div class="bar"><i id="barra"></i></div><span id="contagem"></span></div>'
+      + '<div class="acoes"><button class="btn" id="copiar" type="button">Copiar passos</button><button class="btn" id="limpar" type="button">Desmarcar tudo</button></div></div>'
+      + '<div class="roteiro-body"><div><ol class="passos" id="passos">';
+    principais.forEach(function(t,i){
+      var id = "c-"+chave+"-"+i;
+      html += '<li><label for="'+id+'"><input class="chk" type="checkbox" id="'+id+'" data-i="'+i+'"'+(marc.indexOf(i)>-1?" checked":"")+'><span class="txt">'+t+'</span></label></li>';
+    });
+    html += '</ol>';
+    if (extras.length) {
+      html += '<div class="extra"><h4>Caminho alternativo no '+esc(d.nome)+'</h4>' + extras.map(function(t){return '<p>'+t+'</p>';}).join("") + '</div>';
+    }
+    html += '</div><aside class="lado"><div><h4>Endereços oficiais</h4><ul class="links">'
+      + p.links.map(function(l){ return '<li><a href="'+l.url+'" target="_blank" rel="noopener">'+esc(l.rotulo)+'<span class="u">'+esc(l.url.replace(/^https:\/\/(www\.)?/,""))+'</span></a></li>'; }).join("")
+      + '</ul></div><div class="atencao"><h4>Atenção</h4>' + p.atencao.map(function(a){return '<p>'+a+'</p>';}).join("") + '</div>'
+      + '<div><h4>Depois de recuperar</h4><p style="font-size:.92rem;color:var(--muted)">Avise seus contatos, guarde as provas e registre a ocorrência. Veja <a href="#direitos">Provas e direitos</a>.</p></div></aside></div>';
+    box.innerHTML = html;
+
+    function atualiza(){
+      var cks = box.querySelectorAll(".chk"), n = 0, lista = [];
+      cks.forEach(function(c){ if (c.checked){ n++; lista.push(+c.dataset.i); } });
+      $("barra").style.width = (cks.length ? n/cks.length*100 : 0) + "%";
+      $("contagem").textContent = n + " de " + cks.length + " etapas";
+      var f = ler(); f[chave] = lista; gravar(f);
+    }
+    box.querySelectorAll(".chk").forEach(function(c){ c.addEventListener("change", atualiza); });
+    atualiza();
+    $("limpar").onclick = function(){ box.querySelectorAll(".chk").forEach(function(c){c.checked=false;}); atualiza(); };
+    $("copiar").onclick = function(){
+      var txt = "Recupere Minha Conta — " + p.nome + " / " + s.nome + " / " + d.nome + "\n\n"
+        + principais.map(function(t,i){ return (i+1)+". "+semTags(t); }).join("\n")
+        + (extras.length ? "\n\nAlternativa: " + extras.map(semTags).join(" ") : "");
+      var b = this;
+      function ok(){ b.textContent = "Copiado"; setTimeout(function(){ b.textContent = "Copiar passos"; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(ok, function(){ selecionar(); });
+      } else { selecionar(); }
+      function selecionar(){ var r = document.createRange(); r.selectNodeContents($("passos")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Texto selecionado"; }
+    };
+  }
+
+  /* Imagens: só aparecem se o arquivo existir */
+  document.querySelectorAll("[data-foto]").forEach(function(box){
+    var info = C.imagens && C.imagens[box.dataset.foto];
+    if (!info) { box.classList.add("sem-foto"); return; }
+    var fig = document.createElement("figure"); fig.className = "foto";
+    var img = new Image(); img.src = info.arquivo; img.alt = info.alt; img.decoding = "async";
+    img.onerror = function(){ fig.remove(); box.classList.add("sem-foto"); };
+    img.onload = function(){ $("credito-fotos").textContent = C.imagens.credito; };
+    fig.appendChild(img); box.appendChild(fig);
+  });
+
+  /* Seções de referência */
+  $("lista-socorro").innerHTML = C.primeirosSocorros.map(function(x){ return '<li><h3>'+esc(x.titulo)+'</h3><p>'+x.texto+'</p></li>'; }).join("");
+  $("lista-golpes").innerHTML = C.golpes.map(function(x){ return '<div class="item golpe"><h3>'+esc(x.titulo)+'</h3><p>'+x.texto+'</p></div>'; }).join("");
+  $("lista-prevencao").innerHTML = C.prevencao.map(function(x){ return '<div class="item"><h3>'+esc(x.titulo)+'</h3><p>'+x.texto+'</p></div>'; }).join("");
+  $("texto-juridico").innerHTML = C.direitos.textoJuridico.map(function(t){ return '<p>'+t+'</p>'; }).join("");
+  $("lista-provas").innerHTML = C.direitos.provas.map(function(t){ return '<li>'+t+'</li>'; }).join("");
+  $("lista-registro").innerHTML = C.direitos.ondeRegistrar.map(function(t){ return '<li>'+t+'</li>'; }).join("");
+  $("lista-faq").innerHTML = C.faq.map(function(x,i){ return '<details class="faq" id="faq-'+i+'"><summary>'+esc(x.p)+'</summary><p>'+x.r+'</p></details>'; }).join("");
+  $("lista-glossario").innerHTML = C.glossario.map(function(x){ return '<dt>'+esc(x.termo)+'</dt><dd>'+esc(x.def)+'</dd>'; }).join("");
+  $("tabela-links").querySelector("tbody").innerHTML = C.plataformas.map(function(p){
+    return p.links.map(function(l,i){ return '<tr><td>'+(i===0?'<b>'+esc(p.nome)+'</b>':'')+'</td><td>'+esc(l.rotulo)+'</td><td><a href="'+l.url+'" target="_blank" rel="noopener">'+esc(l.url.replace(/^https:\/\//,""))+'</a></td></tr>'; }).join("");
+  }).join("");
+  $("revisao").textContent = "Conteúdo revisado em " + C.revisao + ".";
+
+  /* Rota pelo endereço: #plataforma-situacao-aparelho */
+  function lerHash(){
+    var h = location.hash.slice(1).split("-");
+    if (h.length===3 && plataforma(h[0]) && C.situacoes.some(function(s){return s.id===h[1];}) && C.dispositivos.some(function(d){return d.id===h[2];})) {
+      estado = { p:h[0], s:h[1], d:h[2] };
+    }
+    render();
+  }
+  window.addEventListener("hashchange", lerHash);
+  lerHash();
+})();
+</script>
+
+</body>
+</html>
