@@ -173,7 +173,7 @@ def pagina_projetos() -> str:
         dest = "".join(f"<li>{e(d)}</li>" for d in p["destaques"])
         selo = '<span class="aqui">Você está aqui</span>' if aqui else ""
         cta = "Voltar ao guia" if aqui else p["cta"]
-        seta = "" if aqui else " ↗"
+        seta = "" if aqui else "&nbsp;↗"
         cards.append(f'''<article class="projeto" id="{p["id"]}">
         <div class="projeto-img"><img src="img/projetos/{p["imagem"]}" alt="{e(p["alt"])}" width="960" height="504" loading="lazy">{selo}</div>
         <div class="projeto-corpo">
