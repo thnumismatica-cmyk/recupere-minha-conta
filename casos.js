@@ -2,7 +2,7 @@
  * Recupere Minha Conta: outros golpes e crimes digitais
  * Base única usada pelo site (index.html) e pela cartilha.
  * Revisão: dezembro de 2026. Regras do Pix conferidas em comunicados do Banco Central
- * (MED com botão de contestação desde 1º/10/2025; BC Protege+ desde 1º/12/2025).
+ * (MED com botão de contestação desde 1º/10/2025; MED 2.0, com rastreamento entre contas, obrigatório desde 2/2/2026; BC Protege+ desde 1º/12/2025).
  */
 window.CASOS = {
   revisao: "dezembro de 2026",
@@ -18,7 +18,7 @@ window.CASOS = {
         "<b>Pare de transferir.</b> Não faça nenhum novo pagamento, mesmo que o golpista prometa devolver, cobre uma \"taxa de liberação\" ou ameace. Encerre a conversa.",
         "<b>Conteste o Pix no aplicativo do seu banco, imediatamente.</b> Desde outubro de 2025, todo banco é obrigado a ter no aplicativo o botão de contestação do Pix, que aciona o MED. Abra o comprovante da transferência e procure a opção de contestar ou de informar golpe. Se não encontrar, ligue para o banco pelo número oficial, no verso do cartão ou no aplicativo.",
         "Informe que foi <b>golpe</b> e descreva em poucas linhas o que aconteceu. Anote o <b>número de protocolo</b>.",
-        "Ao receber a contestação, o banco de quem recebeu o dinheiro deve <b>bloquear os valores</b> que ainda estiverem na conta, inclusive valores parciais.",
+        "Ao receber a contestação, o banco de quem recebeu o dinheiro deve <b>bloquear os valores</b> que ainda estiverem na conta, inclusive valores parciais. Desde fevereiro de 2026, com o chamado <b>MED 2.0</b>, o rastreamento alcança também as contas para onde o golpista repassou o dinheiro, o que aumenta a chance de bloqueio.",
         "Guarde as provas: comprovante do Pix, chave usada pelo golpista, conversas, perfis, anúncios e números de telefone. Não apague nada."
       ],
       depois: [
@@ -30,7 +30,7 @@ window.CASOS = {
       ],
       direito: [
         "Conforme as circunstâncias, quem engana a vítima para obter um Pix pratica <b>estelionato</b>, e, quando o engano ocorre por redes sociais, telefone ou mensagens, <b>fraude eletrônica</b> (art. 171, § 2º-A, do Código Penal, com pena de 4 a 8 anos de reclusão e multa). Se houve ameaça para forçar o pagamento, pode haver <b>extorsão</b> (art. 158).",
-        "O MED não garante a devolução: ele depende de haver saldo na conta de destino. A eventual responsabilidade do banco por não ter impedido a fraude é analisada caso a caso pela Justiça, conforme tenha havido ou não falha na segurança do serviço."
+        "O MED não garante a devolução: ele depende de haver saldo na conta de destino ou nas contas para onde o dinheiro foi repassado. A eventual responsabilidade do banco por não ter impedido a fraude é analisada caso a caso pela Justiça, conforme tenha havido ou não falha na segurança do serviço."
       ],
       links: [
         { rotulo: "Pix e MED no Banco Central", url: "https://www.bcb.gov.br/estabilidadefinanceira/pix" },
