@@ -8,7 +8,8 @@ Guia gratuito para recuperar contas invadidas ou perdidas: https://recupereminha
 - `fonte/guia-main.html` e `fonte/guia-scripts.html`: conteúdo e lógica da página do guia.
 - `fonte/base.css` e `fonte/extra.css`: estilo.
 - `fonte/ecossistema.json`: projetos do autor e currículo. É a mesma base usada nos sites
-  TH Numismática, Sobrevivencialismo Moderno e A arquitetura da felicidade.
+  TH Numismática, Sobrevivencialismo Moderno e A arquitetura da felicidade. Neste site, a TH
+  Numismática fica oculta (lista OCULTAR em ferramentas/gerar.py).
 - `conteudo.js`: roteiros de recuperação, golpes, direitos, perguntas e glossário.
 - `cartilha/`: cartilha em PDF. `img/`: fotografias.
 

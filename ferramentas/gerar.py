@@ -20,6 +20,9 @@ UTM = "utm_source=recupereminhaconta&utm_medium=site&utm_campaign=projetos"
 ESTE_PROJETO = "recupere-minha-conta"
 
 eco = json.loads((F / "ecossistema.json").read_text(encoding="utf-8"))
+# Projetos que não devem aparecer neste site (o ecossistema.json continua igual nos demais sites).
+OCULTAR = {"th-numismatica"}
+eco["projetos"] = [p for p in eco["projetos"] if p["id"] not in OCULTAR]
 e = html.escape
 
 
@@ -208,7 +211,7 @@ def pagina_projetos() -> str:
 </main>'''
     return documento(
         "Projetos do autor | Recupere Minha Conta",
-        "Conheça os projetos de Higor Vinicius Nogueira Jorge: TH Numismática, Sobrevivencialismo Moderno, Método PAR, A arquitetura da felicidade, Falsário Digital e Recupere Minha Conta.",
+        "Conheça os projetos de Higor Vinicius Nogueira Jorge: Recupere Minha Conta, Sobrevivencialismo Moderno, Método PAR, A arquitetura da felicidade e Falsário Digital.",
         "projetos.html", "projetos", corpo, imagem="img/projetos/recupere-minha-conta.jpg")
 
 
