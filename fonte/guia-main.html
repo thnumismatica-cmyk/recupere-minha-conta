@@ -1,0 +1,132 @@
+<main id="inicio">
+  <div class="wrap hero">
+    <div class="com-foto" data-foto="abertura">
+    <div>
+    <h1>Perdeu o acesso a uma conta? Vamos recuperar em etapas.</h1>
+    <p class="lead">Responda a três perguntas e receba o roteiro exato para o seu caso, com os nomes dos menus como aparecem hoje na tela. Todos os caminhos indicados são os oficiais e gratuitos. Nenhuma plataforma cobra para devolver sua conta.</p>
+    </div>
+    </div>
+
+    <div class="triagem" id="triagem">
+      <div class="q" id="q1">
+        <div class="q-label"><span class="q-num">1</span> Qual conta foi afetada?</div>
+        <div class="opts" id="opt-plataforma" role="group" aria-label="Conta afetada"></div>
+      </div>
+      <div class="q" id="q2" data-locked="true">
+        <div class="q-label"><span class="q-num">2</span> O que está acontecendo?</div>
+        <div class="opts tres" id="opt-situacao" role="group" aria-label="Situação"></div>
+      </div>
+      <div class="q" id="q3" data-locked="true">
+        <div class="q-label"><span class="q-num">3</span> Em qual aparelho você vai fazer a recuperação?</div>
+        <div class="opts tres" id="opt-dispositivo" role="group" aria-label="Aparelho"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="roteiro" id="roteiro" aria-live="polite"></div>
+  </div>
+
+  <section class="ref" id="socorro">
+    <div class="wrap">
+      <header class="com-foto" data-foto="chip">
+        <div>
+          <h2>Os primeiros passos, em qualquer caso</h2>
+          <p>A ordem importa. Quem segue esta sequência fecha a porta antes de arrumar a casa e evita perder também as outras contas.</p>
+        </div>
+      </header>
+      <ol class="seq" id="lista-socorro"></ol>
+    </div>
+  </section>
+
+  <section class="ref" id="golpes">
+    <div class="wrap">
+      <header class="com-foto" data-foto="golpe">
+        <div>
+          <h2>Golpes que aparecem depois da invasão</h2>
+          <p>Quem está aflito para recuperar uma conta vira alvo fácil de um segundo golpe. Reconheça os mais comuns.</p>
+        </div>
+      </header>
+      <div class="grade" id="lista-golpes"></div>
+      <div class="item" style="margin-top:14px">
+        <h3>O código que nunca se repassa</h3>
+        <p>Se chegou um código por SMS, e-mail ou WhatsApp e alguém pede que você o repasse, a resposta é não. Esse código é a chave da sua conta.</p>
+        <div class="codigo" aria-hidden="true"><span>4</span><span>8</span><span>2</span><span>–</span><span>9</span><span>1</span><span>7</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref" id="direitos">
+    <div class="wrap">
+      <header class="com-foto" data-foto="provas">
+        <div>
+          <h2>Provas, ocorrência e seus direitos</h2>
+          <p>Recuperar a conta resolve o problema imediato. Registrar o fato permite investigar o autor e, havendo prejuízo, buscar a reparação.</p>
+        </div>
+      </header>
+      <div class="juri" id="texto-juridico"></div>
+      <div class="duas">
+        <div>
+          <h3 style="margin-bottom:12px">Como guardar as provas</h3>
+          <ul class="lista" id="lista-provas"></ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom:12px">Onde registrar e pedir ajuda</h3>
+          <ul class="lista" id="lista-registro"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref" id="prevencao">
+    <div class="wrap">
+      <header class="com-foto" data-foto="familia">
+        <div>
+          <h2>Para não acontecer de novo</h2>
+          <p>Depois de recuperar, reserve meia hora para estas medidas. Elas tornam a próxima tentativa de invasão muito mais difícil. Ajude também quem tem menos familiaridade com tecnologia: uma conversa em família evita muitos golpes.</p>
+        </div>
+      </header>
+      <div class="grade" id="lista-prevencao"></div>
+    </div>
+  </section>
+
+  <section class="ref" id="cartilha">
+    <div class="wrap">
+      <div class="cartilha-faixa">
+        <a class="cartilha-capa" href="cartilha/Cartilha-Recupere-Minha-Conta.pdf" download>
+          <img src="img/capa-cartilha.jpg" alt="Capa da cartilha Recupere Minha Conta" width="911" height="1288" loading="lazy">
+        </a>
+        <div class="cartilha-texto">
+          <span class="sobretitulo">Cartilha gratuita em PDF</span>
+          <h2>Leve o guia completo para imprimir ou compartilhar</h2>
+          <p>Todos os roteiros deste site reunidos em 27 páginas: Google e Gmail, Outlook e Hotmail, Conta Apple e iCloud, Facebook, Instagram e WhatsApp, com instruções para computador, iPhone e Android, golpes mais comuns, provas, boletim de ocorrência, prevenção, glossário e uma ficha para registrar o incidente.</p>
+          <p>Ideal para quem prefere o papel, para entregar a familiares e para uso em delegacias, escolas e atendimentos ao público. A reprodução para fins educativos e sem fins lucrativos é permitida, desde que citada a fonte.</p>
+          <div class="acoes-cartilha">
+            <a class="btn-primario" href="cartilha/Cartilha-Recupere-Minha-Conta.pdf" download>Baixar a cartilha (PDF, 1,4 MB)</a>
+            <a class="btn-secundario" href="cartilha/Cartilha-Recupere-Minha-Conta.pdf" target="_blank" rel="noopener">Abrir no navegador</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref" id="enderecos">
+    <div class="wrap">
+      <header>
+        <h2>Endereços oficiais</h2>
+        <p>Digite o endereço no navegador em vez de clicar em links recebidos. Golpistas criam páginas quase idênticas às verdadeiras.</p>
+      </header>
+      <div class="tabela"><table id="tabela-links"><thead><tr><th>Serviço</th><th>Para quê</th><th>Endereço</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="ref" id="duvidas">
+    <div class="wrap">
+      <header><h2>Dúvidas frequentes</h2></header>
+      <div id="lista-faq"></div>
+      <h2 style="margin-top:44px;margin-bottom:16px">Glossário</h2>
+      <dl class="glos" id="lista-glossario"></dl>
+    </div>
+  </section>
+</main>
+

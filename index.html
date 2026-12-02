@@ -3,183 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Recupere Minha Conta</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Guia passo a passo para recuperar contas invadidas ou perdidas de Google, Gmail, Outlook, Apple, Facebook, Instagram e WhatsApp, no computador, iPhone e Android.">
+<title>Recupere Minha Conta: guia para recuperar contas invadidas</title>
+<meta name="description" content="Guia gratuito, passo a passo, para recuperar contas invadidas ou perdidas de Google, Gmail, Outlook, Apple, Facebook, Instagram e WhatsApp, no computador, iPhone e Android. Com cartilha em PDF.">
+<link rel="canonical" href="https://recupereminhaconta.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Recupere Minha Conta">
+<meta property="og:title" content="Recupere Minha Conta: guia para recuperar contas invadidas">
+<meta property="og:description" content="Guia gratuito, passo a passo, para recuperar contas invadidas ou perdidas de Google, Gmail, Outlook, Apple, Facebook, Instagram e WhatsApp, no computador, iPhone e Android. Com cartilha em PDF.">
+<meta property="og:url" content="https://recupereminhaconta.com.br/">
+<meta property="og:image" content="https://recupereminhaconta.com.br/img/abertura.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b6e5a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='5' y='13' width='20' height='14' rx='3' fill='%230b6e5a'/%3E%3Cpath d='M10 13V9a5 5 0 0 1 9.6-2' fill='none' stroke='%230b6e5a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500&display=swap">
-<style>
-/* Layout: faixa de triagem no topo (3 perguntas) → roteiro marcável → referência de apoio em seções corridas */
-:root{
-  --bg:#f3f6f6; --surface:#ffffff; --sunk:#e6eceb; --ink:#13232a; --muted:#53656b; --line:#cfd9d8;
-  --accent:#0b6e5a; --accent-ink:#ffffff; --accent-soft:#d6ece6;
-  --alert:#a3410b; --alert-soft:#fbe9dc; --ok:#1f7a3a;
-  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
-  --r:10px;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0e1719; --surface:#152226; --sunk:#1c2d31; --ink:#e4eeec; --muted:#9db0b2; --line:#2a3f43;
-  --accent:#4cc3a3; --accent-ink:#06211b; --accent-soft:#163a33;
-  --alert:#f2a774; --alert-soft:#3a2417; --ok:#6fd08b; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0e1719; --surface:#152226; --sunk:#1c2d31; --ink:#e4eeec; --muted:#9db0b2; --line:#2a3f43;
-  --accent:#4cc3a3; --accent-ink:#06211b; --accent-soft:#163a33;
-  --alert:#f2a774; --alert-soft:#3a2417; --ok:#6fd08b; color-scheme:dark}
-
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
-h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800}
-h3{font-size:1.15rem;font-weight:600}
-p{margin:0}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
-b{font-weight:700}
-.mono{font-family:var(--f-mono);font-size:.88em}
-
-/* topo */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:800;font-size:1.15rem}
-.brand svg{flex:none}
-nav.menu{display:flex;gap:4px 14px;flex-wrap:wrap;margin-left:auto;font-size:.95rem}
-nav.menu a{color:var(--muted);text-decoration:none}
-nav.menu a:hover{color:var(--ink);text-decoration:underline}
-
-/* triagem */
-.hero{padding-block:36px 28px}
-.hero h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;max-width:20ch}
-.hero .lead{color:var(--muted);max-width:62ch;margin-top:12px;font-size:1.05rem}
-.triagem{margin-top:28px;display:grid;gap:22px}
-.q{display:grid;gap:10px}
-.q-label{display:flex;align-items:baseline;gap:10px;font-weight:700}
-.q-num{font-family:var(--f-mono);font-size:.8rem;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:1px 8px}
-.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-.opts.tres{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.opt{appearance:none;font:inherit;color:var(--ink);text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:56px;transition:border-color .15s,background .15s}
-.opt:hover{border-color:var(--accent)}
-.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
-.opt .sub{display:block;font-size:.85rem;color:var(--muted);line-height:1.35}
-.opt .t{font-weight:700;line-height:1.25}
-.badge{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:800;font-size:.95rem}
-.q[data-locked="true"]{opacity:.45;pointer-events:none}
-
-/* fotos */
-.com-foto{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center}
-.com-foto.sem-foto{grid-template-columns:minmax(0,1fr)}
-.foto{margin:0;border-radius:14px;overflow:hidden;background:var(--sunk);aspect-ratio:16/10;max-width:100%;position:relative}
-.foto img{width:100%;height:100%;object-fit:cover;display:block}
-.foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;font-size:.72rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
-section.ref > .wrap > header.com-foto{max-width:none}
-section.ref > .wrap > header.com-foto > div{display:grid;gap:8px;max-width:62ch}
-
-/* roteiro */
-.roteiro,section.ref{scroll-margin-top:72px}
-.roteiro{margin-block:8px 40px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.roteiro-vazio{padding:28px;color:var(--muted);display:grid;gap:6px}
-.roteiro-head{padding:22px 24px;border-bottom:1px solid var(--line);display:grid;gap:10px}
-.crumbs{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);letter-spacing:.02em}
-.progress{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--muted)}
-.bar{flex:1;height:8px;background:var(--sunk);border-radius:999px;overflow:hidden;max-width:320px}
-.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
-.roteiro-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0}
-.passos{list-style:none;margin:0;padding:12px 24px 24px;counter-reset:p}
-.passos li{counter-increment:p;display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
-.passos li:last-child{border-bottom:0}
-.passos label{display:contents;cursor:pointer}
-.chk{appearance:none;width:30px;height:30px;border:2px solid var(--line);border-radius:8px;margin:0;display:grid;place-items:center;cursor:pointer;background:var(--surface);position:relative}
-.chk::before{content:counter(p);font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
-.chk:checked{background:var(--accent);border-color:var(--accent)}
-.chk:checked::before{content:"✓";color:var(--accent-ink);font-family:var(--f-body);font-weight:700}
-.passos li:has(.chk:checked) .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
-.txt b{background:var(--sunk);border-radius:4px;padding:0 4px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.extra{margin:0 24px 24px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
-.extra h4{margin:0 0 6px;font-size:.95rem}
-aside.lado{border-left:1px solid var(--line);padding:20px;display:grid;gap:20px;align-content:start;background:var(--bg)}
-aside.lado h4{margin:0 0 8px;font-family:var(--f-display);font-size:1rem}
-.links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.links a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.92rem;line-height:1.3}
-.links a:hover{border-color:var(--accent)}
-.links .u{display:block;font-family:var(--f-mono);font-size:.74rem;color:var(--accent);word-break:break-all;margin-top:2px}
-.atencao{background:var(--alert-soft);border-radius:8px;padding:12px 14px;display:grid;gap:8px;font-size:.92rem}
-.atencao h4{color:var(--alert)}
-.resumo{color:var(--muted);max-width:70ch}
-.acoes{display:flex;gap:10px;flex-wrap:wrap}
-.btn{appearance:none;font:inherit;font-size:.9rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
-.btn:hover{border-color:var(--accent)}
-
-/* seções de referência */
-section.ref{padding-block:44px;border-top:1px solid var(--line)}
-section.ref > .wrap > header{display:grid;gap:8px;margin-bottom:24px;max-width:70ch}
-section.ref > .wrap > header p{color:var(--muted)}
-.seq{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border-top:1px solid var(--line)}
-.seq li{counter-increment:s;padding:18px 18px 18px 0;border-bottom:1px solid var(--line);display:grid;gap:6px;grid-template-columns:auto 1fr;column-gap:14px}
-.seq li::before{content:counter(s);font-family:var(--f-display);font-weight:800;font-size:1.8rem;line-height:1;color:var(--accent);grid-row:span 2}
-.seq h3{font-size:1.05rem}
-.seq p{color:var(--muted);font-size:.95rem;grid-column:2}
-.grade{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.item{padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:grid;gap:6px;align-content:start}
-.item p{color:var(--muted);font-size:.95rem}
-.golpe{border-left:4px solid var(--alert);border-radius:0 var(--r) var(--r) 0}
-.codigo{display:flex;gap:6px;margin-top:4px}
-.codigo span{font-family:var(--f-mono);font-size:1rem;width:28px;height:36px;display:grid;place-items:center;border:1.5px solid var(--alert);border-radius:6px;color:var(--alert)}
-.juri{display:grid;gap:16px;max-width:72ch}
-.juri p{line-height:1.7}
-.duas{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:28px}
-.lista{margin:0;padding-left:1.2em;display:grid;gap:8px}
-.lista li{padding-left:4px}
-details.faq{border-bottom:1px solid var(--line);padding-block:14px}
-details.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
-details.faq summary::after{content:"+";font-family:var(--f-mono);color:var(--accent)}
-details.faq[open] summary::after{content:"−"}
-details.faq p{margin-top:8px;color:var(--muted);max-width:72ch}
-dl.glos{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:0;margin:0}
-dl.glos dt,dl.glos dd{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
-dl.glos dt{font-weight:700;padding-right:16px}
-dl.glos dd{color:var(--muted)}
-.tabela{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:var(--f-display);font-weight:600;background:var(--sunk)}
-td a{font-family:var(--f-mono);font-size:.82rem;word-break:break-all}
-footer.pe{padding-block:32px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-footer.pe .wrap{display:grid;gap:8px}
-
-@media (max-width:820px){
-  .roteiro-body{grid-template-columns:minmax(0,1fr)}
-  aside.lado{border-left:0;border-top:1px solid var(--line)}
-  dl.glos{grid-template-columns:minmax(0,1fr)}
-  dl.glos dt{border-bottom:0;padding-bottom:0}
-  nav.menu{display:none}
-  .com-foto{grid-template-columns:minmax(0,1fr);gap:20px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-
-
-<header class="top">
+<header class="top" id="topo">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Recupere Minha Conta, início">
+    <a class="brand" href="./" aria-label="Recupere Minha Conta, início">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="13" width="20" height="14" rx="3" fill="var(--accent)"/><path d="M10 13V9a5 5 0 0 1 9.6-2" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><path d="M17 4l3 3-3.6 1.6" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="20" r="2.2" fill="var(--accent-ink)"/></svg>
       Recupere Minha Conta
     </a>
-    <nav class="menu" aria-label="Seções">
-      <a href="#socorro">Primeiros passos</a>
-      <a href="#golpes">Golpes</a>
-      <a href="#direitos">Provas e direitos</a>
-      <a href="#prevencao">Prevenção</a>
-      <a href="#duvidas">Dúvidas</a>
+    <nav class="menu" aria-label="Navegação principal">
+      <a href="./#socorro">Primeiros passos</a>
+      <a href="./#golpes">Golpes</a>
+      <a href="./#direitos">Provas e direitos</a>
+      <a href="./#cartilha">Cartilha</a>
+      <details class="drop">
+        <summary>Projetos</summary>
+        <ul class="drop-menu"><li><a href="projetos.html#th-numismatica">TH Numismática</a></li><li><a href="projetos.html#sobrevivencialismo-moderno">Sobrevivencialismo Moderno</a></li><li><a href="projetos.html#metodo-par">Curso online — Método PAR</a></li><li><a href="projetos.html#a-arquitetura-da-felicidade">A arquitetura da felicidade</a></li><li><a href="projetos.html#falsario-digital">Falsário Digital (jogo)</a></li><li><a href="./">Recupere Minha Conta</a></li><li><a class="todos" href="projetos.html">Ver todos os projetos</a></li></ul>
+      </details>
+      <a href="curriculo.html">Currículo</a>
     </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gaveta">Menu</button>
+  </div>
+  <div class="gaveta" id="gaveta">
+    <div class="wrap"><ul>
+      <li><a href="./">Início do guia</a></li>
+      <li><a href="./#socorro">Primeiros passos</a></li>
+      <li><a href="./#golpes">Golpes</a></li>
+      <li><a href="./#direitos">Provas e direitos</a></li>
+      <li><a href="./#prevencao">Prevenção</a></li>
+      <li><a href="./#cartilha">Cartilha em PDF</a></li>
+      <li><a href="./#duvidas">Dúvidas frequentes</a></li>
+      <li class="grupo">Projetos do autor</li>
+      <li class="sub"><a href="projetos.html#th-numismatica">TH Numismática</a></li><li class="sub"><a href="projetos.html#sobrevivencialismo-moderno">Sobrevivencialismo Moderno</a></li><li class="sub"><a href="projetos.html#metodo-par">Curso online — Método PAR</a></li><li class="sub"><a href="projetos.html#a-arquitetura-da-felicidade">A arquitetura da felicidade</a></li><li class="sub"><a href="projetos.html#falsario-digital">Falsário Digital (jogo)</a></li><li class="sub"><a href="./">Recupere Minha Conta</a></li>
+      <li class="sub"><a href="projetos.html">Ver todos os projetos</a></li>
+      <li class="grupo">O autor</li>
+      <li><a href="curriculo.html">Currículo</a></li>
+    </ul></div>
   </div>
 </header>
-
 <main id="inicio">
   <div class="wrap hero">
     <div class="com-foto" data-foto="abertura">
@@ -272,6 +150,26 @@ footer.pe .wrap{display:grid;gap:8px}
     </div>
   </section>
 
+  <section class="ref" id="cartilha">
+    <div class="wrap">
+      <div class="cartilha-faixa">
+        <a class="cartilha-capa" href="cartilha/Cartilha-Recupere-Minha-Conta.pdf" download>
+          <img src="img/capa-cartilha.jpg" alt="Capa da cartilha Recupere Minha Conta" width="911" height="1288" loading="lazy">
+        </a>
+        <div class="cartilha-texto">
+          <span class="sobretitulo">Cartilha gratuita em PDF</span>
+          <h2>Leve o guia completo para imprimir ou compartilhar</h2>
+          <p>Todos os roteiros deste site reunidos em 27 páginas: Google e Gmail, Outlook e Hotmail, Conta Apple e iCloud, Facebook, Instagram e WhatsApp, com instruções para computador, iPhone e Android, golpes mais comuns, provas, boletim de ocorrência, prevenção, glossário e uma ficha para registrar o incidente.</p>
+          <p>Ideal para quem prefere o papel, para entregar a familiares e para uso em delegacias, escolas e atendimentos ao público. A reprodução para fins educativos e sem fins lucrativos é permitida, desde que citada a fonte.</p>
+          <div class="acoes-cartilha">
+            <a class="btn-primario" href="cartilha/Cartilha-Recupere-Minha-Conta.pdf" download>Baixar a cartilha (PDF, 1,4 MB)</a>
+            <a class="btn-secundario" href="cartilha/Cartilha-Recupere-Minha-Conta.pdf" target="_blank" rel="noopener">Abrir no navegador</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="ref" id="enderecos">
     <div class="wrap">
       <header>
@@ -292,15 +190,32 @@ footer.pe .wrap{display:grid;gap:8px}
   </section>
 </main>
 
+
 <footer class="pe">
   <div class="wrap">
-    <p><b>Recupere Minha Conta</b> (recupereminhaconta.com.br): guia de recuperação de contas. Organização: Higor Vinicius Nogueira Jorge, Delegado de Polícia.</p>
-    <p id="revisao"></p>
-    <p id="credito-fotos"></p>
+    <div class="pe-grade">
+      <div>
+        <p><b>Recupere Minha Conta</b> (recupereminhaconta.com.br): guia gratuito de recuperação de contas. Organização: Higor Vinicius Nogueira Jorge, Delegado de Polícia.</p>
+        <p id="revisao"></p>
+        <p id="credito-fotos"></p>
+      </div>
+      <div>
+        <h3>Outros projetos do autor</h3>
+        <ul><li><a href="https://thnumismatica.com.br/?utm_source=recupereminhaconta&amp;utm_medium=site&amp;utm_campaign=projetos" target="_blank" rel="noopener">TH Numismática</a></li><li><a href="https://sobrevivencialismomoderno.com.br/?utm_source=recupereminhaconta&amp;utm_medium=site&amp;utm_campaign=projetos" target="_blank" rel="noopener">Sobrevivencialismo Moderno</a></li><li><a href="https://sobrevivencialismomoderno.com.br/programa/?utm_source=recupereminhaconta&amp;utm_medium=site&amp;utm_campaign=projetos" target="_blank" rel="noopener">Curso online — Método PAR</a></li><li><a href="https://www.aarquiteturadafelicidade.com.br/?utm_source=recupereminhaconta&amp;utm_medium=site&amp;utm_campaign=projetos" target="_blank" rel="noopener">A arquitetura da felicidade</a></li><li><a href="https://www.higorjorge.com.br/?p=falsario-digital&amp;utm_source=recupereminhaconta&amp;utm_medium=site&amp;utm_campaign=projetos" target="_blank" rel="noopener">Falsário Digital (jogo)</a></li></ul>
+      </div>
+      <div>
+        <h3>O autor</h3>
+        <ul>
+          <li><a href="curriculo.html">Currículo</a></li>
+          <li><a href="projetos.html">Todos os projetos</a></li>
+          <li><a href="https://www.higorjorge.com.br/?utm_source=recupereminhaconta&amp;utm_medium=site&amp;utm_campaign=projetos" target="_blank" rel="noopener">higorjorge.com.br</a></li>
+          <li><a href="cartilha/Cartilha-Recupere-Minha-Conta.pdf" download>Cartilha em PDF</a></li>
+        </ul>
+      </div>
+    </div>
     <p>Este guia tem caráter orientativo e não substitui o atendimento da autoridade policial nem a assessoria jurídica para o caso concreto. As plataformas alteram nomes de menus com frequência: se um item não aparecer exatamente como descrito, procure a opção de nome equivalente na mesma área de segurança.</p>
   </div>
 </footer>
-
 <script src="conteudo.js"></script>
 <script>
 (function(){
@@ -449,5 +364,15 @@ footer.pe .wrap{display:grid;gap:8px}
 })();
 </script>
 
+<script>
+(function(){
+  var h=document.getElementById("topo"), b=h&&h.querySelector(".menu-btn");
+  if(b){b.addEventListener("click",function(){var a=h.classList.toggle("aberto");b.setAttribute("aria-expanded",a?"true":"false");b.textContent=a?"Fechar":"Menu";});
+    h.querySelectorAll(".gaveta a").forEach(function(l){l.addEventListener("click",function(){h.classList.remove("aberto");b.setAttribute("aria-expanded","false");b.textContent="Menu";});});}
+  document.addEventListener("click",function(ev){document.querySelectorAll("details.drop[open]").forEach(function(d){if(!d.contains(ev.target))d.removeAttribute("open");});});
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape")document.querySelectorAll("details.drop[open]").forEach(function(d){d.removeAttribute("open");});});
+  document.querySelectorAll(".drop-menu a").forEach(function(l){l.addEventListener("click",function(){var d=l.closest("details");if(d)d.removeAttribute("open");});});
+})();
+</script>
 </body>
 </html>

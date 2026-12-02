@@ -1,0 +1,147 @@
+<script src="conteudo.js"></script>
+<script>
+(function(){
+  var C = window.CONTEUDO;
+  var $ = function(id){ return document.getElementById(id); };
+  var estado = { p:null, s:null, d:null };
+  var KEY = "recupereminhaconta:feitos";
+
+  function ler(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+  function gravar(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function semTags(s){ return s.replace(/<[^>]+>/g,""); }
+
+  function plataforma(id){ return C.plataformas.filter(function(x){return x.id===id;})[0]; }
+
+  /* Monta os botões da triagem */
+  function botao(grupo, id, html, sel){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.dataset.v = id; b.id = grupo + "-" + id;
+    b.innerHTML = html; b.setAttribute("aria-pressed", sel ? "true" : "false");
+    return b;
+  }
+  function render(){
+    var op = $("opt-plataforma"); op.innerHTML = "";
+    C.plataformas.forEach(function(p){
+      var b = botao("p", p.id, '<span class="badge" style="background:'+p.cor+'">'+esc(p.sigla)+'</span><span class="t">'+esc(p.nome)+'</span>', estado.p===p.id);
+      b.onclick = function(){ escolher("p", p.id); }; op.appendChild(b);
+    });
+    var os = $("opt-situacao"); os.innerHTML = "";
+    C.situacoes.forEach(function(s){
+      var b = botao("s", s.id, '<span><span class="t">'+esc(s.nome)+'</span><span class="sub">'+esc(s.descricao)+'</span></span>', estado.s===s.id);
+      b.onclick = function(){ escolher("s", s.id); }; os.appendChild(b);
+    });
+    var od = $("opt-dispositivo"); od.innerHTML = "";
+    C.dispositivos.forEach(function(d){
+      var b = botao("d", d.id, '<span class="t">'+esc(d.nome)+'</span>', estado.d===d.id);
+      b.onclick = function(){ escolher("d", d.id); }; od.appendChild(b);
+    });
+    $("q2").dataset.locked = estado.p ? "false" : "true";
+    $("q3").dataset.locked = (estado.p && estado.s) ? "false" : "true";
+    roteiro();
+  }
+  function escolher(k, v){
+    estado[k] = v;
+    render();
+    var completo = estado.p && estado.s && estado.d;
+    var h = completo ? [estado.p, estado.s, estado.d].join("-") : "";
+    if (completo && location.hash.slice(1) !== h) { history.replaceState(null, "", "#" + h); }
+    if (completo && k === "d") { $("roteiro").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); }
+  }
+
+  /* Monta o roteiro de passos */
+  function roteiro(){
+    var box = $("roteiro");
+    if (!(estado.p && estado.s && estado.d)) {
+      var falta = !estado.p ? "Escolha a conta afetada" : !estado.s ? "Agora diga o que está acontecendo" : "Por fim, escolha o aparelho";
+      box.innerHTML = '<div class="roteiro-vazio"><h3>'+falta+'.</h3><p>O roteiro aparece aqui, com caixas para marcar cada etapa concluída. As marcações ficam salvas neste navegador.</p></div>';
+      return;
+    }
+    var p = plataforma(estado.p), s = C.situacoes.filter(function(x){return x.id===estado.s;})[0],
+        d = C.dispositivos.filter(function(x){return x.id===estado.d;})[0];
+    var cen = p.cenarios[estado.s] || {};
+    var principais, extras = [];
+    if (cen.todos) { principais = cen.todos; extras = cen[estado.d] || []; }
+    else { principais = cen[estado.d] || []; }
+    var feitos = ler(); var chave = [p.id,s.id,d.id].join("-");
+    var marc = feitos[chave] || [];
+
+    var html = '<div class="roteiro-head"><div class="crumbs">'+esc(p.nome)+' › '+esc(s.nome)+' › '+esc(d.nome)+'</div>'
+      + '<h2>Roteiro: '+esc(p.nome)+'</h2><p class="resumo">'+esc(p.resumo)+'</p>'
+      + '<div class="progress"><div class="bar"><i id="barra"></i></div><span id="contagem"></span></div>'
+      + '<div class="acoes"><button class="btn" id="copiar" type="button">Copiar passos</button><button class="btn" id="limpar" type="button">Desmarcar tudo</button></div></div>'
+      + '<div class="roteiro-body"><div><ol class="passos" id="passos">';
+    principais.forEach(function(t,i){
+      var id = "c-"+chave+"-"+i;
+      html += '<li><label for="'+id+'"><input class="chk" type="checkbox" id="'+id+'" data-i="'+i+'"'+(marc.indexOf(i)>-1?" checked":"")+'><span class="txt">'+t+'</span></label></li>';
+    });
+    html += '</ol>';
+    if (extras.length) {
+      html += '<div class="extra"><h4>Caminho alternativo no '+esc(d.nome)+'</h4>' + extras.map(function(t){return '<p>'+t+'</p>';}).join("") + '</div>';
+    }
+    html += '</div><aside class="lado"><div><h4>Endereços oficiais</h4><ul class="links">'
+      + p.links.map(function(l){ return '<li><a href="'+l.url+'" target="_blank" rel="noopener">'+esc(l.rotulo)+'<span class="u">'+esc(l.url.replace(/^https:\/\/(www\.)?/,""))+'</span></a></li>'; }).join("")
+      + '</ul></div><div class="atencao"><h4>Atenção</h4>' + p.atencao.map(function(a){return '<p>'+a+'</p>';}).join("") + '</div>'
+      + '<div><h4>Depois de recuperar</h4><p style="font-size:.92rem;color:var(--muted)">Avise seus contatos, guarde as provas e registre a ocorrência. Veja <a href="#direitos">Provas e direitos</a>.</p></div></aside></div>';
+    box.innerHTML = html;
+
+    function atualiza(){
+      var cks = box.querySelectorAll(".chk"), n = 0, lista = [];
+      cks.forEach(function(c){ if (c.checked){ n++; lista.push(+c.dataset.i); } });
+      $("barra").style.width = (cks.length ? n/cks.length*100 : 0) + "%";
+      $("contagem").textContent = n + " de " + cks.length + " etapas";
+      var f = ler(); f[chave] = lista; gravar(f);
+    }
+    box.querySelectorAll(".chk").forEach(function(c){ c.addEventListener("change", atualiza); });
+    atualiza();
+    $("limpar").onclick = function(){ box.querySelectorAll(".chk").forEach(function(c){c.checked=false;}); atualiza(); };
+    $("copiar").onclick = function(){
+      var txt = "Recupere Minha Conta — " + p.nome + " / " + s.nome + " / " + d.nome + "\n\n"
+        + principais.map(function(t,i){ return (i+1)+". "+semTags(t); }).join("\n")
+        + (extras.length ? "\n\nAlternativa: " + extras.map(semTags).join(" ") : "");
+      var b = this;
+      function ok(){ b.textContent = "Copiado"; setTimeout(function(){ b.textContent = "Copiar passos"; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(ok, function(){ selecionar(); });
+      } else { selecionar(); }
+      function selecionar(){ var r = document.createRange(); r.selectNodeContents($("passos")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Texto selecionado"; }
+    };
+  }
+
+  /* Imagens: só aparecem se o arquivo existir */
+  document.querySelectorAll("[data-foto]").forEach(function(box){
+    var info = C.imagens && C.imagens[box.dataset.foto];
+    if (!info) { box.classList.add("sem-foto"); return; }
+    var fig = document.createElement("figure"); fig.className = "foto";
+    var img = new Image(); img.src = info.arquivo; img.alt = info.alt; img.decoding = "async";
+    img.onerror = function(){ fig.remove(); box.classList.add("sem-foto"); };
+    img.onload = function(){ $("credito-fotos").textContent = C.imagens.credito; };
+    fig.appendChild(img); box.appendChild(fig);
+  });
+
+  /* Seções de referência */
+  $("lista-socorro").innerHTML = C.primeirosSocorros.map(function(x){ return '<li><h3>'+esc(x.titulo)+'</h3><p>'+x.texto+'</p></li>'; }).join("");
+  $("lista-golpes").innerHTML = C.golpes.map(function(x){ return '<div class="item golpe"><h3>'+esc(x.titulo)+'</h3><p>'+x.texto+'</p></div>'; }).join("");
+  $("lista-prevencao").innerHTML = C.prevencao.map(function(x){ return '<div class="item"><h3>'+esc(x.titulo)+'</h3><p>'+x.texto+'</p></div>'; }).join("");
+  $("texto-juridico").innerHTML = C.direitos.textoJuridico.map(function(t){ return '<p>'+t+'</p>'; }).join("");
+  $("lista-provas").innerHTML = C.direitos.provas.map(function(t){ return '<li>'+t+'</li>'; }).join("");
+  $("lista-registro").innerHTML = C.direitos.ondeRegistrar.map(function(t){ return '<li>'+t+'</li>'; }).join("");
+  $("lista-faq").innerHTML = C.faq.map(function(x,i){ return '<details class="faq" id="faq-'+i+'"><summary>'+esc(x.p)+'</summary><p>'+x.r+'</p></details>'; }).join("");
+  $("lista-glossario").innerHTML = C.glossario.map(function(x){ return '<dt>'+esc(x.termo)+'</dt><dd>'+esc(x.def)+'</dd>'; }).join("");
+  $("tabela-links").querySelector("tbody").innerHTML = C.plataformas.map(function(p){
+    return p.links.map(function(l,i){ return '<tr><td>'+(i===0?'<b>'+esc(p.nome)+'</b>':'')+'</td><td>'+esc(l.rotulo)+'</td><td><a href="'+l.url+'" target="_blank" rel="noopener">'+esc(l.url.replace(/^https:\/\//,""))+'</a></td></tr>'; }).join("");
+  }).join("");
+  $("revisao").textContent = "Conteúdo revisado em " + C.revisao + ".";
+
+  /* Rota pelo endereço: #plataforma-situacao-aparelho */
+  function lerHash(){
+    var h = location.hash.slice(1).split("-");
+    if (h.length===3 && plataforma(h[0]) && C.situacoes.some(function(s){return s.id===h[1];}) && C.dispositivos.some(function(d){return d.id===h[2];})) {
+      estado = { p:h[0], s:h[1], d:h[2] };
+    }
+    render();
+  }
+  window.addEventListener("hashchange", lerHash);
+  lerHash();
+})();
+</script>
