@@ -1,4 +1,5 @@
 <script src="conteudo.js"></script>
+<script src="casos.js"></script>
 <script>
 (function(){
   var C = window.CONTEUDO;
@@ -143,5 +144,80 @@
   }
   window.addEventListener("hashchange", lerHash);
   lerHash();
+})();
+</script>
+
+<script>
+/* Outros golpes e crimes digitais */
+(function(){
+  var D = window.CASOS; if (!D) return;
+  var grade = document.getElementById("casos-grade"), painel = document.getElementById("caso-painel");
+  var KEY = "recupereminhaconta:casos";
+  function ler(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+  function gravar(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function semTags(t){ return t.replace(/<[^>]+>/g,""); }
+  var atual = null;
+
+  grade.innerHTML = D.casos.map(function(c){
+    return '<a role="listitem" class="caso-cartao" id="cartao-'+c.id+'" href="#caso-'+c.id+'" style="--cor:'+c.cor+'"><b>'+esc(c.titulo)+'</b><span>'+esc(c.chamada)+'</span></a>';
+  }).join("");
+
+  function lista(titulo, itens, chave, base, marc){
+    return '<h3 class="caso-fase">'+titulo+'</h3><ol class="passos caso-passos" style="counter-reset:p '+base+'">' + itens.map(function(t,i){
+      var n = base+i, id = "cc-"+chave+"-"+n;
+      return '<li><label for="'+id+'"><input class="chk" type="checkbox" id="'+id+'" data-i="'+n+'"'+(marc.indexOf(n)>-1?" checked":"")+'><span class="txt">'+t+'</span></label></li>';
+    }).join("") + '</ol>';
+  }
+
+  function abrir(id, rolar){
+    var c = D.casos.filter(function(x){ return x.id===id; })[0];
+    document.querySelectorAll(".caso-cartao").forEach(function(a){ a.setAttribute("aria-current", a.id==="cartao-"+id ? "true" : "false"); });
+    if (!c){ painel.hidden = true; atual = null; return; }
+    atual = id;
+    var marc = ler()[id] || [];
+    var total = c.agora.length + c.depois.length;
+    painel.style.setProperty("--cor", c.cor);
+    painel.innerHTML =
+      '<div class="caso-topo"><div class="crumbs">Outros golpes › '+esc(c.titulo)+'</div><h2>'+esc(c.titulo)+'</h2><p class="resumo">'+c.resumo+'</p>'
+      + '<div class="progress"><div class="bar"><i id="caso-barra"></i></div><span id="caso-contagem"></span></div>'
+      + '<div class="acoes"><button class="btn" id="caso-copiar" type="button">Copiar passos</button><button class="btn" id="caso-limpar" type="button">Desmarcar tudo</button><a class="btn" href="#outros">Ver outras situações</a></div></div>'
+      + '<div class="roteiro-body"><div>'
+      + lista("Agora: nos primeiros minutos e horas", c.agora, id, 0, marc)
+      + lista("Nos próximos dias", c.depois, id, c.agora.length, marc)
+      + '<div class="extra caso-direito"><h4>O que diz a lei</h4>' + c.direito.map(function(t){ return '<p>'+t+'</p>'; }).join("") + '<p class="nota">Orientação geral. O enquadramento de cada caso cabe à autoridade policial e ao Ministério Público, à luz das provas.</p></div>'
+      + '</div><aside class="lado"><div><h4>Onde pedir ajuda</h4><ul class="links">'
+      + c.links.map(function(l){ return '<li><a href="'+l.url+'" target="_blank" rel="noopener">'+esc(l.rotulo)+'<span class="u">'+esc(l.url.replace(/^https:\/\/(www\.)?/,""))+'</span></a></li>'; }).join("")
+      + '<li><a href="#direitos">Boletim de ocorrência e provas<span class="u">neste site</span></a></li></ul></div>'
+      + '<div class="atencao"><h4>Atenção</h4>' + c.atencao.map(function(a){ return '<p>'+a+'</p>'; }).join("") + '</div></aside></div>';
+    painel.hidden = false;
+
+    function atualiza(){
+      var cks = painel.querySelectorAll(".chk"), n = 0, l = [];
+      cks.forEach(function(k){ if (k.checked){ n++; l.push(+k.dataset.i); } });
+      document.getElementById("caso-barra").style.width = (n/total*100)+"%";
+      document.getElementById("caso-contagem").textContent = n+" de "+total+" etapas";
+      var f = ler(); f[id] = l; gravar(f);
+    }
+    painel.querySelectorAll(".chk").forEach(function(k){ k.addEventListener("change", atualiza); });
+    atualiza();
+    document.getElementById("caso-limpar").onclick = function(){ painel.querySelectorAll(".chk").forEach(function(k){ k.checked=false; }); atualiza(); };
+    document.getElementById("caso-copiar").onclick = function(){
+      var b = this, i = 0;
+      var txt = "Recupere Minha Conta: " + c.titulo + "\n\nAGORA\n" + c.agora.map(function(t){ return (++i)+". "+semTags(t); }).join("\n")
+        + "\n\nNOS PRÓXIMOS DIAS\n" + c.depois.map(function(t){ return (++i)+". "+semTags(t); }).join("\n")
+        + "\n\nhttps://recupereminhaconta.com.br/#caso-" + c.id;
+      function ok(){ b.textContent = "Copiado"; setTimeout(function(){ b.textContent = "Copiar passos"; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function(){});
+    };
+    if (rolar) painel.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+  }
+
+  function porHash(rolar){
+    var h = location.hash.slice(1);
+    if (h.indexOf("caso-")===0) abrir(h.slice(5), rolar);
+  }
+  window.addEventListener("hashchange", function(){ porHash(true); });
+  porHash(true);
 })();
 </script>

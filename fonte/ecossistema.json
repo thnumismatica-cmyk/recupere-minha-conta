@@ -9,7 +9,11 @@
       "etiqueta": "Numismática · Colecionismo · História",
       "lema": "História, moedas e conhecimento",
       "resumo": "Projeto dedicado à numismática, ao colecionismo e à história, com especial interesse pelas moedas antigas e pelas narrativas que esses pequenos objetos preservam. Cada moeda é tratada como fonte histórica: o imperador, a cidade, a crença e a economia que estão por trás dela.",
-      "destaques": ["Moedas romanas e antigas originais, estudadas e documentadas", "Conteúdos para quem coleciona e para quem deseja começar", "Identificação, conservação, catalogação e autenticidade"],
+      "destaques": [
+        "Moedas romanas e antigas originais, estudadas e documentadas",
+        "Conteúdos para quem coleciona e para quem deseja começar",
+        "Identificação, conservação, catalogação e autenticidade"
+      ],
       "url": "https://thnumismatica.com.br/",
       "cta": "Visitar a TH Numismática",
       "imagem": "th-numismatica.jpg",
@@ -22,7 +26,11 @@
       "etiqueta": "Preparação · Prevenção · Planejamento",
       "lema": "Preparação, conhecimento e capacidade de agir",
       "resumo": "Preparação individual e familiar para situações inesperadas, sem alarmismo: compreender riscos, organizar recursos e agir com racionalidade diante de apagões, enchentes, falta de água, emergências domésticas e outros imprevistos do cotidiano. Estar preparado não significa viver com medo.",
-      "destaques": ["Manual do Sobrevivencialismo Moderno em português, espanhol e inglês", "Diagnóstico de prontidão e ferramentas gratuitas", "Planejamento familiar, água, alimentação, energia e comunicação"],
+      "destaques": [
+        "Manual do Sobrevivencialismo Moderno em português, espanhol e inglês",
+        "Diagnóstico de prontidão e ferramentas gratuitas",
+        "Planejamento familiar, água, alimentação, energia e comunicação"
+      ],
       "url": "https://sobrevivencialismomoderno.com.br/",
       "cta": "Visitar o Sobrevivencialismo Moderno",
       "imagem": "sobrevivencialismo-moderno.jpg",
@@ -35,7 +43,11 @@
       "etiqueta": "Curso em vídeo · Certificado",
       "lema": "O plano de emergência da sua família",
       "resumo": "O curso conduz o participante do diagnóstico inicial até um Plano Pessoal e Familiar de Prontidão completo, com materiais práticos para aplicar cada tema à própria realidade. É a forma estruturada de transformar a preparação em providências concretas.",
-      "destaques": ["16 módulos e 64 aulas em vídeo", "21 artefatos práticos e certificado de conclusão", "Acesso imediato e garantia de 7 dias"],
+      "destaques": [
+        "16 módulos e 64 aulas em vídeo",
+        "21 artefatos práticos e certificado de conclusão",
+        "Acesso imediato e garantia de 7 dias"
+      ],
       "url": "https://sobrevivencialismomoderno.com.br/programa/",
       "cta": "Conhecer o curso",
       "externo": true,
@@ -49,7 +61,11 @@
       "etiqueta": "Ciência e sabedoria milenar",
       "lema": "O que torna uma vida feliz?",
       "resumo": "A mesma disciplina da investigação criminal, nenhuma afirmação sem prova, aplicada à pergunta mais antiga da filosofia. O projeto reúne o que a pesquisa científica demonstrou e o que os filósofos ensinaram sobre felicidade, sentido e boas relações, sempre com fontes que o leitor pode conferir.",
-      "destaques": ["18 guias com fontes verificáveis, gratuitos", "7 ferramentas no navegador e 8 materiais para imprimir", "Livro e curso em vídeo com plano pessoal de 21 dias"],
+      "destaques": [
+        "18 guias com fontes verificáveis, gratuitos",
+        "7 ferramentas no navegador e 8 materiais para imprimir",
+        "Livro e curso em vídeo com plano pessoal de 21 dias"
+      ],
       "url": "https://www.aarquiteturadafelicidade.com.br/",
       "cta": "Visitar A arquitetura da felicidade",
       "imagem": "a-arquitetura-da-felicidade.jpg",
@@ -62,7 +78,11 @@
       "etiqueta": "Jogo educativo gratuito · Deepfakes",
       "lema": "Será que é real?",
       "resumo": "Um jogo de investigação para aprender a verificar vídeos, áudios e imagens manipulados: 15 casos em três níveis, com o que fazer quando a aparência engana e onde pedir ajuda. Gratuito, sem cadastro e com cartilha do educador para uso em sala de aula.",
-      "destaques": ["15 casos em três níveis de dificuldade", "Indicado para adolescentes de 12 a 17 anos", "Cartilha do educador e versão para usar sem internet"],
+      "destaques": [
+        "15 casos em três níveis de dificuldade",
+        "Indicado para adolescentes de 12 a 17 anos",
+        "Cartilha do educador e versão para usar sem internet"
+      ],
       "url": "https://www.higorjorge.com.br/?p=falsario-digital",
       "cta": "Conhecer e jogar",
       "imagem": "falsario-digital.jpg",
@@ -72,10 +92,14 @@
       "id": "recupere-minha-conta",
       "nome": "Recupere Minha Conta",
       "menu": "Recupere Minha Conta",
-      "etiqueta": "Guia gratuito · Segurança digital",
-      "lema": "Sua conta foi invadida? Recupere em etapas",
-      "resumo": "Guia gratuito para recuperar contas invadidas ou perdidas de Google, Gmail, Outlook, Apple, Facebook, Instagram e WhatsApp. Três perguntas levam ao roteiro exato para cada caso, no computador, no iPhone ou no Android, com orientações sobre provas, boletim de ocorrência e golpes.",
-      "destaques": ["Roteiros oficiais e gratuitos, passo a passo", "Computador, iPhone e Android", "Cartilha completa em PDF para baixar e imprimir"],
+      "etiqueta": "Guia gratuito · Vítimas de golpes digitais",
+      "lema": "Conta invadida, Pix por golpe, celular controlado: o que fazer",
+      "resumo": "Guia gratuito para vítimas de golpes e crimes digitais. Mostra o caminho oficial para recuperar contas de Google, Outlook, Apple, Facebook, Instagram e WhatsApp e orienta em outras doze situações, como Pix feito por golpe e o MED, dinheiro que sumiu da conta, celular controlado à distância, contas abertas no seu nome, perfil falso e sextorsão.",
+      "destaques": [
+        "Roteiros oficiais e gratuitos, passo a passo",
+        "Pix por golpe, MED e outras 11 situações",
+        "Cartilha completa em PDF para baixar e imprimir"
+      ],
       "url": "https://recupereminhaconta.com.br/",
       "cta": "Acessar o guia",
       "imagem": "recupere-minha-conta.jpg",
@@ -89,29 +113,97 @@
     "apresentacao": "Delegado de Polícia da Polícia Civil do Estado de São Paulo, construiu uma carreira marcada pelo rigor metodológico, pela produção acadêmica consistente e pela dedicação ao ensino. É autor e coordenador de mais de 100 livros, a grande maioria publicada pela Editora Juspodivm, instituição na qual integra o Conselho de Direito Digital, Transformação e Novas Tecnologias. Sua atuação reúne, de forma incomum, a prática investigativa, a docência e a pesquisa aplicada.",
     "foto": "higor-jorge.jpg",
     "secoes": [
-      { "titulo": "Atuação na Polícia Civil", "texto": "Delegado de Polícia da Polícia Civil do Estado de São Paulo, dedica-se à aplicação técnica e estratégica da tecnologia à persecução penal, com ênfase em investigação criminal tecnológica, crimes cibernéticos e prova digital." },
-      { "titulo": "Formação acadêmica", "texto": "Mestre em Educação pela Universidade Estadual de Mato Grosso do Sul (UEMS) e graduado em Direito pelo Centro Universitário Toledo de Araçatuba (UniToledo/SP)." },
-      { "titulo": "Formação continuada", "texto": "Pós-graduações em Polícia Comunitária (Unisul); Repressão e Prevenção à Corrupção (Faculdade Estácio); VANTs e Drones: Legislação, Planejamento e Aplicações (Uniminas); Cybercrime e Cybersecurity: Prevenção e Investigação de Crimes Digitais (Uniminas); e Investigação Digital (WB Educação)." },
-      { "titulo": "Docência", "texto": "Professor concursado da Academia de Polícia Dr. Coriolano Nogueira Cobra (Acadepol/SP). Atuou em programas de pós-graduação de instituições de referência nacional, entre elas EBRADI, CERS, ESA-OAB/SP, EMERJ, Escola Mineira de Direito, Damásio Educacional, Verbo Jurídico, MeuCurso, WB Educação e ADESG Campinas. Atua, ainda, como professor de inteligência cibernética no âmbito do Ministério da Justiça e Segurança Pública (MJSP)." },
-      { "titulo": "Produção editorial", "texto": "Autor e coordenador de mais de 100 livros, em sua maioria publicados pela Editora Juspodivm, abrangendo investigação criminal tecnológica, crimes cibernéticos, direito digital, carreiras policiais, segurança pública e temas contemporâneos." },
-      { "titulo": "Investigação Criminal Tecnológica", "texto": "Em 2015, concebeu a Investigação Criminal Tecnológica como campo autônomo de estudo e aplicação dentro da persecução penal. A disciplina não se confunde com a investigação de crimes cibernéticos: seu objeto é o emprego metodologicamente controlado da tecnologia em qualquer investigação criminal, nas fases de identificação, preservação, obtenção, tratamento, correlação, interpretação e apresentação de vestígios informacionais juridicamente relevantes." },
-      { "titulo": "Atuação institucional", "texto": "Titular da Cadeira nº 30 da Academia de Ciências, Artes e Letras dos Delegados de Polícia do Estado de São Paulo e Diretor de Relações Institucionais da Associação dos Delegados de Polícia do Estado de São Paulo (gestão 2024–2026)." },
-      { "titulo": "Associações e reconhecimentos", "texto": "Integra a Associação Internacional de Informática Forense (ASIIF) e a Associação Internacional de Investigação de Crimes de Alta Tecnologia (HTCIA). Entre 2017 e 2026, foi reconhecido em dez edições consecutivas na categoria “Jurídica” do levantamento “Melhores Delegados de Polícia do Brasil”, publicado pelo Portal Nacional dos Delegados & Revista da Defesa Social." }
+      {
+        "titulo": "Atuação na Polícia Civil",
+        "texto": "Delegado de Polícia da Polícia Civil do Estado de São Paulo, dedica-se à aplicação técnica e estratégica da tecnologia à persecução penal, com ênfase em investigação criminal tecnológica, crimes cibernéticos e prova digital."
+      },
+      {
+        "titulo": "Formação acadêmica",
+        "texto": "Mestre em Educação pela Universidade Estadual de Mato Grosso do Sul (UEMS) e graduado em Direito pelo Centro Universitário Toledo de Araçatuba (UniToledo/SP)."
+      },
+      {
+        "titulo": "Formação continuada",
+        "texto": "Pós-graduações em Polícia Comunitária (Unisul); Repressão e Prevenção à Corrupção (Faculdade Estácio); VANTs e Drones: Legislação, Planejamento e Aplicações (Uniminas); Cybercrime e Cybersecurity: Prevenção e Investigação de Crimes Digitais (Uniminas); e Investigação Digital (WB Educação)."
+      },
+      {
+        "titulo": "Docência",
+        "texto": "Professor concursado da Academia de Polícia Dr. Coriolano Nogueira Cobra (Acadepol/SP). Atuou em programas de pós-graduação de instituições de referência nacional, entre elas EBRADI, CERS, ESA-OAB/SP, EMERJ, Escola Mineira de Direito, Damásio Educacional, Verbo Jurídico, MeuCurso, WB Educação e ADESG Campinas. Atua, ainda, como professor de inteligência cibernética no âmbito do Ministério da Justiça e Segurança Pública (MJSP)."
+      },
+      {
+        "titulo": "Produção editorial",
+        "texto": "Autor e coordenador de mais de 100 livros, em sua maioria publicados pela Editora Juspodivm, abrangendo investigação criminal tecnológica, crimes cibernéticos, direito digital, carreiras policiais, segurança pública e temas contemporâneos."
+      },
+      {
+        "titulo": "Investigação Criminal Tecnológica",
+        "texto": "Em 2015, concebeu a Investigação Criminal Tecnológica como campo autônomo de estudo e aplicação dentro da persecução penal. A disciplina não se confunde com a investigação de crimes cibernéticos: seu objeto é o emprego metodologicamente controlado da tecnologia em qualquer investigação criminal, nas fases de identificação, preservação, obtenção, tratamento, correlação, interpretação e apresentação de vestígios informacionais juridicamente relevantes."
+      },
+      {
+        "titulo": "Atuação institucional",
+        "texto": "Titular da Cadeira nº 30 da Academia de Ciências, Artes e Letras dos Delegados de Polícia do Estado de São Paulo e Diretor de Relações Institucionais da Associação dos Delegados de Polícia do Estado de São Paulo (gestão 2024–2026)."
+      },
+      {
+        "titulo": "Associações e reconhecimentos",
+        "texto": "Integra a Associação Internacional de Informática Forense (ASIIF) e a Associação Internacional de Investigação de Crimes de Alta Tecnologia (HTCIA). Entre 2017 e 2026, foi reconhecido em dez edições consecutivas na categoria “Jurídica” do levantamento “Melhores Delegados de Polícia do Brasil”, publicado pelo Portal Nacional dos Delegados & Revista da Defesa Social."
+      }
     ],
     "linhaDoTempo": [
-      { "ano": "2015", "titulo": "Criação da Investigação Criminal Tecnológica", "texto": "Concebeu a disciplina como campo autônomo de estudo e aplicação dentro da persecução penal." },
-      { "ano": "2015+", "titulo": "Cadeira nº 30 da Academia dos Delegados de SP", "texto": "Titular da Academia de Ciências, Artes e Letras dos Delegados de Polícia do Estado de São Paulo." },
-      { "ano": "2017–2026", "titulo": "Dez vezes entre os melhores delegados do Brasil", "texto": "Dez edições consecutivas na categoria “Jurídica” do levantamento nacional." },
-      { "ano": "Contínuo", "titulo": "Professor da Acadepol/SP", "texto": "Professor concursado, com atuação também no âmbito do Ministério da Justiça e Segurança Pública." },
-      { "ano": "2024–2026", "titulo": "Diretor de Relações Institucionais da ADPESP", "texto": "Associação dos Delegados de Polícia do Estado de São Paulo." },
-      { "ano": "2026", "titulo": "Mais de 100 obras publicadas", "texto": "Autor e coordenador, a grande maioria pela Editora Juspodivm." }
+      {
+        "ano": "2015",
+        "titulo": "Criação da Investigação Criminal Tecnológica",
+        "texto": "Concebeu a disciplina como campo autônomo de estudo e aplicação dentro da persecução penal."
+      },
+      {
+        "ano": "2015+",
+        "titulo": "Cadeira nº 30 da Academia dos Delegados de SP",
+        "texto": "Titular da Academia de Ciências, Artes e Letras dos Delegados de Polícia do Estado de São Paulo."
+      },
+      {
+        "ano": "2017–2026",
+        "titulo": "Dez vezes entre os melhores delegados do Brasil",
+        "texto": "Dez edições consecutivas na categoria “Jurídica” do levantamento nacional."
+      },
+      {
+        "ano": "Contínuo",
+        "titulo": "Professor da Acadepol/SP",
+        "texto": "Professor concursado, com atuação também no âmbito do Ministério da Justiça e Segurança Pública."
+      },
+      {
+        "ano": "2024–2026",
+        "titulo": "Diretor de Relações Institucionais da ADPESP",
+        "texto": "Associação dos Delegados de Polícia do Estado de São Paulo."
+      },
+      {
+        "ano": "2026",
+        "titulo": "Mais de 100 obras publicadas",
+        "texto": "Autor e coordenador, a grande maioria pela Editora Juspodivm."
+      }
     ],
     "perfis": [
-      { "nome": "Plataforma Lattes", "descricao": "Currículo acadêmico completo", "url": "http://lattes.cnpq.br/7040686244829651" },
-      { "nome": "LinkedIn", "descricao": "Trajetória e atuação profissional", "url": "https://www.linkedin.com/in/higorjorge" },
-      { "nome": "YouTube", "descricao": "Direito e Tecnologia: vídeos e aulas", "url": "https://www.youtube.com/@direitoetecnologia" },
-      { "nome": "Instagram", "descricao": "Conteúdos e atualizações", "url": "https://www.instagram.com/higorjorge" },
-      { "nome": "Site do autor", "descricao": "Livros, cursos, artigos e contato", "url": "https://www.higorjorge.com.br/" }
+      {
+        "nome": "Plataforma Lattes",
+        "descricao": "Currículo acadêmico completo",
+        "url": "http://lattes.cnpq.br/7040686244829651"
+      },
+      {
+        "nome": "LinkedIn",
+        "descricao": "Trajetória e atuação profissional",
+        "url": "https://www.linkedin.com/in/higorjorge"
+      },
+      {
+        "nome": "YouTube",
+        "descricao": "Direito e Tecnologia: vídeos e aulas",
+        "url": "https://www.youtube.com/@direitoetecnologia"
+      },
+      {
+        "nome": "Instagram",
+        "descricao": "Conteúdos e atualizações",
+        "url": "https://www.instagram.com/higorjorge"
+      },
+      {
+        "nome": "Site do autor",
+        "descricao": "Livros, cursos, artigos e contato",
+        "url": "https://www.higorjorge.com.br/"
+      }
     ]
   }
 }

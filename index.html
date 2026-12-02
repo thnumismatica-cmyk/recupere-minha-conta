@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Recupere Minha Conta: guia para recuperar contas invadidas</title>
-<meta name="description" content="Guia gratuito, passo a passo, para recuperar contas invadidas ou perdidas de Google, Gmail, Outlook, Apple, Facebook, Instagram e WhatsApp, no computador, iPhone e Android. Com cartilha em PDF.">
+<title>Recupere Minha Conta: guia para vítimas de golpes e crimes digitais</title>
+<meta name="description" content="Guia gratuito para vítimas de golpes digitais: contas invadidas, Pix por golpe (MED), dinheiro que sumiu, celular controlado, perfil falso, sextorsão e mais. Com cartilha em PDF.">
 <link rel="canonical" href="https://recupereminhaconta.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Recupere Minha Conta">
-<meta property="og:title" content="Recupere Minha Conta: guia para recuperar contas invadidas">
-<meta property="og:description" content="Guia gratuito, passo a passo, para recuperar contas invadidas ou perdidas de Google, Gmail, Outlook, Apple, Facebook, Instagram e WhatsApp, no computador, iPhone e Android. Com cartilha em PDF.">
+<meta property="og:title" content="Recupere Minha Conta: guia para vítimas de golpes e crimes digitais">
+<meta property="og:description" content="Guia gratuito para vítimas de golpes digitais: contas invadidas, Pix por golpe (MED), dinheiro que sumiu, celular controlado, perfil falso, sextorsão e mais. Com cartilha em PDF.">
 <meta property="og:url" content="https://recupereminhaconta.com.br/">
 <meta property="og:image" content="https://recupereminhaconta.com.br/img/abertura.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +29,8 @@
       Recupere Minha Conta
     </a>
     <nav class="menu" aria-label="Navegação principal">
-      <a href="./#socorro">Primeiros passos</a>
+      <a href="./#triagem">Contas</a>
+      <a href="./#outros">Outros golpes</a>
       <a href="./#golpes">Golpes</a>
       <a href="./#direitos">Provas e direitos</a>
       <a href="./#cartilha">Cartilha</a>
@@ -44,6 +45,8 @@
   <div class="gaveta" id="gaveta">
     <div class="wrap"><ul>
       <li><a href="./">Início do guia</a></li>
+      <li><a href="./#triagem">Recuperar uma conta</a></li>
+      <li><a href="./#outros">Outros golpes e crimes digitais</a></li>
       <li><a href="./#socorro">Primeiros passos</a></li>
       <li><a href="./#golpes">Golpes</a></li>
       <li><a href="./#direitos">Provas e direitos</a></li>
@@ -62,11 +65,19 @@
   <div class="wrap hero">
     <div class="com-foto" data-foto="abertura">
     <div>
-    <h1>Perdeu o acesso a uma conta? Vamos recuperar em etapas.</h1>
-    <p class="lead">Responda a três perguntas e receba o roteiro exato para o seu caso, com os nomes dos menus como aparecem hoje na tela. Todos os caminhos indicados são os oficiais e gratuitos. Nenhuma plataforma cobra para devolver sua conta.</p>
+    <h1>Foi vítima de um golpe ou crime digital? Vamos resolver em etapas.</h1>
+    <p class="lead">Conta invadida, Pix para golpista, dinheiro que sumiu, celular controlado à distância, perfil falso, chantagem. Escolha a sua situação e siga o roteiro oficial, passo a passo. Tudo gratuito, sem cadastro.</p>
+    <div class="atalhos" aria-label="Escolha a situação">
+      <a class="atalho principal" href="#triagem">Perdi uma conta<span>WhatsApp, Instagram, Facebook, e-mail</span></a>
+      <a class="atalho" href="#caso-pix-golpe">Fiz um Pix por golpe</a>
+      <a class="atalho" href="#caso-dinheiro-sumiu">Sumiu dinheiro da conta</a>
+      <a class="atalho" href="#caso-celular-controlado">Celular controlado à distância</a>
+      <a class="atalho" href="#outros">Outras situações</a>
+    </div>
     </div>
     </div>
 
+    <h2 class="triagem-titulo">Perdeu uma conta? Responda a três perguntas.</h2>
     <div class="triagem" id="triagem">
       <div class="q" id="q1">
         <div class="q-label"><span class="q-num">1</span> Qual conta foi afetada?</div>
@@ -86,6 +97,18 @@
   <div class="wrap">
     <div class="roteiro" id="roteiro" aria-live="polite"></div>
   </div>
+
+  <section class="ref" id="outros">
+    <div class="wrap">
+      <header>
+        <span class="sobretitulo">Além das contas invadidas</span>
+        <h2>Outros golpes e crimes digitais</h2>
+        <p>Escolha a situação para ver o que fazer agora, o que fazer nos próximos dias, quais são os seus direitos e onde pedir ajuda. Cada roteiro tem caixas para marcar o que já foi feito.</p>
+      </header>
+      <div class="casos-grade" id="casos-grade" role="list"></div>
+      <div class="caso-painel" id="caso-painel" aria-live="polite" hidden></div>
+    </div>
+  </section>
 
   <section class="ref" id="socorro">
     <div class="wrap">
@@ -159,10 +182,10 @@
         <div class="cartilha-texto">
           <span class="sobretitulo">Cartilha gratuita em PDF</span>
           <h2>Leve o guia completo para imprimir ou compartilhar</h2>
-          <p>Todos os roteiros deste site reunidos em 27 páginas: Google e Gmail, Outlook e Hotmail, Conta Apple e iCloud, Facebook, Instagram e WhatsApp, com instruções para computador, iPhone e Android, golpes mais comuns, provas, boletim de ocorrência, prevenção, glossário e uma ficha para registrar o incidente.</p>
+          <p>Todos os roteiros deste site reunidos em 43 páginas: recuperação de contas do Google e Gmail, Outlook e Hotmail, Conta Apple e iCloud, Facebook, Instagram e WhatsApp, no computador, no iPhone e no Android, e doze situações de golpes e crimes digitais, como Pix por golpe e o MED, dinheiro que sumiu, celular controlado a distância, contas abertas no seu nome, perfil falso e sextorsão. Inclui provas, boletim de ocorrência, prevenção, glossário e uma ficha para registrar o incidente.</p>
           <p>Ideal para quem prefere o papel, para entregar a familiares e para uso em delegacias, escolas e atendimentos ao público. A reprodução para fins educativos e sem fins lucrativos é permitida, desde que citada a fonte.</p>
           <div class="acoes-cartilha">
-            <a class="btn-primario" href="cartilha/Cartilha-Recupere-Minha-Conta.pdf" download>Baixar a cartilha (PDF, 1,4 MB)</a>
+            <a class="btn-primario" href="cartilha/Cartilha-Recupere-Minha-Conta.pdf" download>Baixar a cartilha (PDF, 1,6 MB)</a>
             <a class="btn-secundario" href="cartilha/Cartilha-Recupere-Minha-Conta.pdf" target="_blank" rel="noopener">Abrir no navegador</a>
           </div>
         </div>
@@ -217,6 +240,7 @@
   </div>
 </footer>
 <script src="conteudo.js"></script>
+<script src="casos.js"></script>
 <script>
 (function(){
   var C = window.CONTEUDO;
@@ -361,6 +385,81 @@
   }
   window.addEventListener("hashchange", lerHash);
   lerHash();
+})();
+</script>
+
+<script>
+/* Outros golpes e crimes digitais */
+(function(){
+  var D = window.CASOS; if (!D) return;
+  var grade = document.getElementById("casos-grade"), painel = document.getElementById("caso-painel");
+  var KEY = "recupereminhaconta:casos";
+  function ler(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+  function gravar(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function semTags(t){ return t.replace(/<[^>]+>/g,""); }
+  var atual = null;
+
+  grade.innerHTML = D.casos.map(function(c){
+    return '<a role="listitem" class="caso-cartao" id="cartao-'+c.id+'" href="#caso-'+c.id+'" style="--cor:'+c.cor+'"><b>'+esc(c.titulo)+'</b><span>'+esc(c.chamada)+'</span></a>';
+  }).join("");
+
+  function lista(titulo, itens, chave, base, marc){
+    return '<h3 class="caso-fase">'+titulo+'</h3><ol class="passos caso-passos" style="counter-reset:p '+base+'">' + itens.map(function(t,i){
+      var n = base+i, id = "cc-"+chave+"-"+n;
+      return '<li><label for="'+id+'"><input class="chk" type="checkbox" id="'+id+'" data-i="'+n+'"'+(marc.indexOf(n)>-1?" checked":"")+'><span class="txt">'+t+'</span></label></li>';
+    }).join("") + '</ol>';
+  }
+
+  function abrir(id, rolar){
+    var c = D.casos.filter(function(x){ return x.id===id; })[0];
+    document.querySelectorAll(".caso-cartao").forEach(function(a){ a.setAttribute("aria-current", a.id==="cartao-"+id ? "true" : "false"); });
+    if (!c){ painel.hidden = true; atual = null; return; }
+    atual = id;
+    var marc = ler()[id] || [];
+    var total = c.agora.length + c.depois.length;
+    painel.style.setProperty("--cor", c.cor);
+    painel.innerHTML =
+      '<div class="caso-topo"><div class="crumbs">Outros golpes › '+esc(c.titulo)+'</div><h2>'+esc(c.titulo)+'</h2><p class="resumo">'+c.resumo+'</p>'
+      + '<div class="progress"><div class="bar"><i id="caso-barra"></i></div><span id="caso-contagem"></span></div>'
+      + '<div class="acoes"><button class="btn" id="caso-copiar" type="button">Copiar passos</button><button class="btn" id="caso-limpar" type="button">Desmarcar tudo</button><a class="btn" href="#outros">Ver outras situações</a></div></div>'
+      + '<div class="roteiro-body"><div>'
+      + lista("Agora: nos primeiros minutos e horas", c.agora, id, 0, marc)
+      + lista("Nos próximos dias", c.depois, id, c.agora.length, marc)
+      + '<div class="extra caso-direito"><h4>O que diz a lei</h4>' + c.direito.map(function(t){ return '<p>'+t+'</p>'; }).join("") + '<p class="nota">Orientação geral. O enquadramento de cada caso cabe à autoridade policial e ao Ministério Público, à luz das provas.</p></div>'
+      + '</div><aside class="lado"><div><h4>Onde pedir ajuda</h4><ul class="links">'
+      + c.links.map(function(l){ return '<li><a href="'+l.url+'" target="_blank" rel="noopener">'+esc(l.rotulo)+'<span class="u">'+esc(l.url.replace(/^https:\/\/(www\.)?/,""))+'</span></a></li>'; }).join("")
+      + '<li><a href="#direitos">Boletim de ocorrência e provas<span class="u">neste site</span></a></li></ul></div>'
+      + '<div class="atencao"><h4>Atenção</h4>' + c.atencao.map(function(a){ return '<p>'+a+'</p>'; }).join("") + '</div></aside></div>';
+    painel.hidden = false;
+
+    function atualiza(){
+      var cks = painel.querySelectorAll(".chk"), n = 0, l = [];
+      cks.forEach(function(k){ if (k.checked){ n++; l.push(+k.dataset.i); } });
+      document.getElementById("caso-barra").style.width = (n/total*100)+"%";
+      document.getElementById("caso-contagem").textContent = n+" de "+total+" etapas";
+      var f = ler(); f[id] = l; gravar(f);
+    }
+    painel.querySelectorAll(".chk").forEach(function(k){ k.addEventListener("change", atualiza); });
+    atualiza();
+    document.getElementById("caso-limpar").onclick = function(){ painel.querySelectorAll(".chk").forEach(function(k){ k.checked=false; }); atualiza(); };
+    document.getElementById("caso-copiar").onclick = function(){
+      var b = this, i = 0;
+      var txt = "Recupere Minha Conta: " + c.titulo + "\n\nAGORA\n" + c.agora.map(function(t){ return (++i)+". "+semTags(t); }).join("\n")
+        + "\n\nNOS PRÓXIMOS DIAS\n" + c.depois.map(function(t){ return (++i)+". "+semTags(t); }).join("\n")
+        + "\n\nhttps://recupereminhaconta.com.br/#caso-" + c.id;
+      function ok(){ b.textContent = "Copiado"; setTimeout(function(){ b.textContent = "Copiar passos"; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function(){});
+    };
+    if (rolar) painel.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+  }
+
+  function porHash(rolar){
+    var h = location.hash.slice(1);
+    if (h.indexOf("caso-")===0) abrir(h.slice(5), rolar);
+  }
+  window.addEventListener("hashchange", function(){ porHash(true); });
+  porHash(true);
 })();
 </script>
 

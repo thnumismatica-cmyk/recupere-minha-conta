@@ -5,7 +5,7 @@
  * ao atualizar, altere somente este arquivo e os dois materiais se ajustam juntos.
  */
 window.CONTEUDO = {
-  revisao: "novembro de 2026",
+  revisao: "dezembro de 2026",
 
   /* Imagens ilustrativas. Coloque os arquivos na pasta site/img com estes nomes.
      Se um arquivo não existir, o site e a cartilha simplesmente omitem a imagem. */
@@ -506,6 +506,10 @@ window.CONTEUDO = {
     { termo: "Página falsa (phishing)", def: "Site ou mensagem que imita uma empresa conhecida para fazer você digitar senha ou código. O endereço costuma ter pequenas diferenças em relação ao verdadeiro." },
     { termo: "IMEI", def: "Número de identificação do aparelho celular, impresso na caixa e na nota fiscal. No próprio celular, aparece ao digitar *#06#. Serve para bloquear o aparelho e registrar o boletim de ocorrência." },
     { termo: "MED", def: "Mecanismo Especial de Devolução do Pix, criado pelo Banco Central. Permite que o banco bloqueie e devolva valores enviados em golpes, quando ainda houver saldo na conta de destino." },
+    { termo: "Botão de contestação do Pix", def: "Função que todo banco é obrigado a oferecer no aplicativo, desde outubro de 2025, para a vítima contestar um Pix feito por golpe, fraude ou coerção. Ela aciona o MED sem precisar de atendimento telefônico." },
+    { termo: "Registrato", def: "Serviço gratuito do Banco Central, acessado com a conta gov.br, que mostra contas, chaves Pix e empréstimos registrados no seu CPF. Ajuda a descobrir fraudes feitas em seu nome." },
+    { termo: "BC Protege+", def: "Serviço gratuito do Banco Central, no Meu BC, que impede bancos de abrir contas no seu CPF enquanto estiver ativado. Pode ser desligado quando você mesmo quiser abrir uma conta." },
+    { termo: "Acesso remoto", def: "Recurso de alguns aplicativos que permite controlar um celular ou computador a distância. É usado em suporte técnico legítimo, mas golpistas convencem a vítima a instalá-lo para fazer transferências no aparelho dela." },
     { termo: "Representação", def: "Manifestação da vítima de que deseja ver o autor processado. Em crimes como a invasão de dispositivo informático e, em regra, o estelionato, sem ela o processo não avança. O prazo é de seis meses a partir de quando se sabe quem é o autor." },
     { termo: "Registros de acesso", def: "Dados que as plataformas guardam sobre cada acesso: data, hora e endereço IP. São a principal pista para identificar o invasor e, por lei, ficam guardados por seis meses." }
   ],
@@ -517,6 +521,7 @@ window.CONTEUDO = {
     { p: "Paguei alguém para recuperar minha conta e não deu certo. E agora?", r: "Você provavelmente foi vítima de um segundo golpe. Guarde as conversas e os comprovantes, acione seu banco (no caso de Pix, peça o MED) e inclua esse fato no boletim de ocorrência." },
     { p: "Recuperei a conta, mas o invasor voltou. Por quê?", r: "As causas mais comuns são: vírus no aparelho onde você trocou a senha; e-mail ainda comprometido; encaminhamento ou regra esquecidos no e-mail; sessões não encerradas; ou um método de dois fatores do invasor que não foi removido. Refaça os passos de “Ainda consigo entrar” em um aparelho limpo." },
     { p: "Meu perfil foi desativado por algo que o invasor postou.", r: "No Facebook e no Instagram, ao tentar entrar, a plataforma costuma oferecer a opção de discordar da decisão. Explique que a conta foi invadida e anexe o boletim de ocorrência, se o formulário permitir." },
+    { p: "O site serve só para contas invadidas?", r: "Não. Além dos roteiros de recuperação de contas, a seção Outros golpes e crimes digitais orienta quem fez um Pix por golpe ou por engano, teve dinheiro retirado da conta, teve o celular controlado a distância ou roubado, comprou em site falso, teve contas abertas no seu nome, é vítima de perfil falso, de chantagem com imagens íntimas, de ameaça ou perseguição, caiu em falso investimento ou teve dados vazados." },
     { p: "Posso processar o invasor?", r: "Sim. O primeiro passo é registrar a ocorrência e manifestar o desejo de representar contra o autor, quando a lei exigir. A investigação depende dos registros guardados pelas plataformas, por isso a pressa faz diferença." }
   ]
 };

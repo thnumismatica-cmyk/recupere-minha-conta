@@ -55,7 +55,8 @@ def cabecalho(atual: str) -> str:
       Recupere Minha Conta
     </a>
     <nav class="menu" aria-label="Navegação principal">
-      <a href="./#socorro">Primeiros passos</a>
+      <a href="./#triagem">Contas</a>
+      <a href="./#outros">Outros golpes</a>
       <a href="./#golpes">Golpes</a>
       <a href="./#direitos">Provas e direitos</a>
       <a href="./#cartilha">Cartilha</a>
@@ -70,6 +71,8 @@ def cabecalho(atual: str) -> str:
   <div class="gaveta" id="gaveta">
     <div class="wrap"><ul>
       <li><a href="./">Início do guia</a></li>
+      <li><a href="./#triagem">Recuperar uma conta</a></li>
+      <li><a href="./#outros">Outros golpes e crimes digitais</a></li>
       <li><a href="./#socorro">Primeiros passos</a></li>
       <li><a href="./#golpes">Golpes</a></li>
       <li><a href="./#direitos">Provas e direitos</a></li>
@@ -256,8 +259,8 @@ def pagina_guia() -> str:
     main = (F / "guia-main.html").read_text(encoding="utf-8")
     scripts = (F / "guia-scripts.html").read_text(encoding="utf-8")
     return documento(
-        "Recupere Minha Conta: guia para recuperar contas invadidas",
-        "Guia gratuito, passo a passo, para recuperar contas invadidas ou perdidas de Google, Gmail, Outlook, Apple, Facebook, Instagram e WhatsApp, no computador, iPhone e Android. Com cartilha em PDF.",
+        "Recupere Minha Conta: guia para vítimas de golpes e crimes digitais",
+        "Guia gratuito para vítimas de golpes digitais: contas invadidas, Pix por golpe (MED), dinheiro que sumiu, celular controlado, perfil falso, sextorsão e mais. Com cartilha em PDF.",
         "", "guia", main, scripts)
 
 
